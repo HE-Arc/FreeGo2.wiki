@@ -5,6 +5,13 @@
 ### Création d'un nouveau repo Github
 Import du wiki et des issues, création d'un projet/kanban, etc
 
+### Authentification avec djangorestframework-simplejwt
+J'ai ajouté l'authentification de l'utilisateur en suivant cette [vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sans la partie idle pour déconnecter un utilisateur inactif. Pour le moment cette option ne me semble pas quelque chose de souhaitable pour l'application.
+L'utilisateur connecté a un affichage différent de la navbar que l'utilisateur non-connecté (le bouton "favoris" n'est pas affiché pour les non-connectés).
+
+**A faire:**
+- [ ] Faire les autres vues selon mockup, les router et ajouter des boutons pour naviguer
+- [ ] Tester le KML de lien réseau My Maps
 
 ## Jeudi 04.03.21
 
@@ -20,7 +27,7 @@ J'ai suivi ce [tutorial](https://www.youtube.com/watch?v=KFO8atMJ4Eg) pour crée
 Les components ont un props booléen pour afficher des choses différentes selon si l'utilisateur est connecté ou non.
 
 **A faire:**
-- [ ] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
+- [x] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
 - [ ] Faire les autres vues selon mockup
 - [ ] Tester le KML de lien réseau My Maps
 
