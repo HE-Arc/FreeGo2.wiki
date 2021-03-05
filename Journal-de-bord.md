@@ -1,0 +1,382 @@
+# Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
+
+## Jeudi 04.03.21
+
+### Séparation frontend/backend
+J'ai suivi ce [tutorial](https://www.youtube.com/watch?v=KFO8atMJ4Eg) pour créer une app frontend et une app backend.
+
+- Le backend a pour le moment seulement un modèle Fridge simple avec son FridgeSerializer et une FridgeView qui hérite de RetrieveAPIView de Django REST Framework. J'ai confirmé que l'API fonctionne en testant avec Postman dans un premier temps, puis avec axios pour afficher ces données dans le frontend
+- Le frontend a une home page basique, un début de page affichant les frigos (pour l'affichage des frigos favoris) et 3 components:
+    1. Head: "bannière" avec le nom de l'application et un bouton pour les notifications
+    2. Map: la My Maps de base
+    3. Navbar: avec 3 boutons (Home, Favoris, Options)
+
+Les components ont un props booléen pour afficher des choses différentes selon si l'utilisateur est connecté ou non.
+
+**A faire:**
+- [ ] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
+- [ ] Faire les autres vues selon mockup
+- [ ] Tester le KML de lien réseau My Maps
+
+
+## Mercredi 03.03.21
+
+### Séance avec la mandante
+Le procès-verbal se trouve [ici](PV-03.03.21).
+
+### Notes supplémentaires pour la présentation du mockup
+#### Scénarios d'utilisation
+Il y a trois scénarios d'utilisation:
+1. Utilisateur non-connecté
+2. Utilisateur connecté
+3. Gestionnaire
+
+L'utilisateur non-connecté arrive sur la page d'accueil et voit la carte avec les frigos proche de sa position. Il peut cliquer sur ces frigos pour accèder à la page de détail des frigos (contenu, adresse, horaire...).
+
+L'utilisateur connecté a en plus la possibilité de mettre des frigos en favoris, il reçevra ainsi des notifications lorsque le frigo est rempli par le gestionnaire ou que le gestionnaire poste quelque chose sur son panneau d'affichage.
+
+Le gestionnaire est la personne en charge d'un frigo. Il peut modifier les photos du contenu de son frigo, la liste des menus et informations allergéniques et le panneau d'affichage.
+
+#### Séparation entre horaire "normaux" et "spéciaux"
+La page "Détails frigo" du mockup a deux boîtes de texte sous le titre. La première est la description issue de google My Maps, modifiable uniquement par le comité de l'association. Elle renseigne notamment les horaires "normaux" du frigo. La seconde est le panneaux d'affichage modifiable par le gestionnaire du frigo. Elle permet au gestionnaire de notifier les utilisateurs ayant mis ce frigo en favoris d'un changement d'horaire exceptionnel.
+
+#### Procédure d'ajout de frigo
+Une personne souhaitant devenir gestionnaire d'un frigo s'annonce auprès de l'association et crée un compte sur l'application. Après validation par le comité et ajout du frigo dans la carte My Maps, l'administrateur de l'application augmente les droits de cette personne pour lui attribuer le rôle de gestionnaire du nouveau frigo (via le panneau admin de l'application Django).
+
+#### Mise à jour de la base de données avec les infos de la carte My Maps
+My Maps propose un "KML de lien réseau" qui permet d'avoir la carte à jour sans changement dans le code de l'application. Il doit être possible de récupèrer automatiquement les infos de la carte My Maps avec une tâche cron (toutes les nuits par exemple) pour maintenir la cohérence des données de la base de données et de My Maps. Si besoin est, il devrait également être possible d'ajouter un bouton sur le panneau admin de l'application Django pour effectuer cette tâche immédiatement.
+
+### Divers
+Le cahier des charges et le planning ont été validés par le superviseur. Je les ai déposés sur le disque de l'école.
+
+**A faire:**
+- [x] Faire fonctionner l'application séparée front/back avec des données fictives dans un premier temps
+- [ ] Tester le KML de lien réseau My Maps
+
+
+## Mardi 02.03.21
+
+### Google My Maps API
+Apparemment [y en a pas](https://issuetracker.google.com/issues/35820262).
+
+Il est suggéré [ici](https://support.google.com/maps/thread/22025555?hl=en) d'importer la My Maps en KML. Ça serait une idée pour automatiser au moins partiellement le peuplement/mise à jour de la DB de l'application. Si toutefois on reste sur la My Maps embeded dans le site, on ne pourra pas rediriger vers la page du frigo quand l'utilisateur clique dessus sur la carte.
+
+Je vois deux solutions:
+1. Avoir un lien vers l'url du frigo dans la description du lieu (i.e. du free go) dans My Maps
+2. Utiliser une autre carte que My Maps. Une qui permettrait de créer des lieux dessus, et de modifier le comportement lors d'un clic sur ces lieux 
+
+Je n'ai jamais travaillé avec des .kml/kmz, ce qui me fait dire qu'il faudra faire attention au temps que prendra cette tâche dans la planification (2 jours selon planification originale).
+
+### Séance avec le superviseur
+#### Planning
+Il faut améliorer la capacité de suivi de l'avancement:
+- Ajouter des milestones
+- Prévoir 1 jour tampon après ces milestones pour corriger les bugs 
+- Alternative pas retenue: Fractionner entre un MVP minimal "quick & dirty" puis revenir dessus plus tard pour polir.
+- Raccourcir le temps prévu pour la préparation de la soutenance
+
+#### Mockup
+L'application est voulue mobile, du coup il faut faire un mockup mobile. Pas desktop.
+
+#### Séparation frontend/backend
+Il faudra sûrement recommencer de zéro pour pouvoir correctement séparer frontend et backend. Le fait que le but de l'application est passé de "gestionnaire de frigo" à "vitrine de frigos", qu'on souhaite utiliser My Maps comme "interface administrateur" et que la mandante est peu satisfaite de l'application actuelle vont également dans le sens de reprendre de zéro.
+
+Les Vue components monopages (fichiers .vue) sont effectivement ce qu'il faut utiliser pour le frontend.
+
+Il y aura 2 app distinctes:
+- backend: Django REST Framework qui mettra à disposition les données de la DB
+- frontend: Vue JS qui génère le code html via javascript (côté client) et viens taper dans l'API REST (le backend) avec des requêtes AJAX (par exemple [axios](https://github.com/axios/axios)) pour avoir des données à afficher
+
+En [image ça donne ça](https://bezkoder.com/wp-content/uploads/2020/03/django-vue-js-tutorial-rest-framework-crud-architecture.png).
+
+#### My Maps
+Malgré l'absence d'API, il vaut mieux chercher à utiliser My Maps au maximum comme la mandante utilise et connait déjà cet outil.
+
+Il est possible d'exporter la carte au format kml/kmz, c'est un moyen de peupler la DB sans devoir faire le travail à double (ajouter les frigos à la fois sur My Maps _et_ sur l'application). Toutefois il faudrait que l'import du nouveau fichier .kml soit fait à chaque changement de la carte. Trois possibilités:
+1. La mandante se souviens d'importer le .kml après chaque changement de la carte My Maps, puis l'exporte dans l'application manuellement (voir avec elle pour lui faire faire la manip et voir si elle serait prête à faire ça à chaque fois)
+2. Trouver un moyen de récupérer le fichier kml à jour automatiquement (flux RSS lors d'un changement ? URL fixe pour download le kml  via tâche cron/lors de changement ?)
+3. Trouver un autre service de carte ([uMap](https://umap.openstreetmap.fr/en/), [MapHub](https://maphub.net/)...) avec une API fournie pour nos besoins
+
+Il serait également souhaitable de pouvoir cliquer sur les frigos sur la carte et d'être redirigé vers la page avec le contenu. Peut-être il y a moyen d'intercepter le clic en JS et d'afficher la page du contenu du frigo ? Une autre option est de mettre un lien vers la page de l'application dans la description du frigo My Maps (dans ce cas, faire gaffe lors de mise à jour des tables de ne pas casser tout les liens...).
+
+#### Administratif
+Proposer à la mandante une séance que lorsque il y a suffisamment de nouvelles choses à montrer pour les retours. Selon le planning, une fois toute les 2-3 semaines devrait être une bonne option.
+
+Confirmer à la mandante que le cahier des charges et PV son validés puisqu'elle n'a pas donné de nouvelles.
+
+### My Maps
+L'option 2 ci-dessus (_Trouver un moyen de récupérer le fichier kml à jour automatiquement (flux RSS lors d'un changement ? URL fixe pour download le kml  via tâche cron/lors de changement ?_) me semble être possible avec une tâche cron. My Maps propose un "fichier KML de lien réseau" qui permet de retrouver le KML de la carte My Maps à jour via ce lien réseau.
+
+### Planning
+J'ai changé le [planning](https://www.casimages.com/i/210302025041959781.png.html) selon la discussion avec le superviseur.
+- Ajout de milestones avec 1 jour de battement derrière
+    1. MVP le 16 mars: communication des app frontend et backend fonctionnelles, affichage de la carte et affichage avec les contenus
+    2. Fin des objectifs principaux le 1er avril
+    3. Fin de l'implémentation des fonctionnalités le 20 avril. Le reste est la correction des bugs déjà existants, les nouveaux, le déploiement et la rédaction du rapport
+    4. Rendu du projet le 7 mai
+- J'ai raccourci le temps pour la préparation de la soutenance, ce qui a permis de faire de la place pour les jours tampons après les milestones
+
+### Mockup
+J'ai fait un mockup version mobile plus complet que le précédant. Notamment l'ajout des notifications (mise à jour du contenu du frigo et horaires spéciaux par les gestionnaires) et des informations allergéniques.
+
+Faire ce mockup a encore fait surgir la question des horaires et des notifications. L'horaire normal est dans la description My Maps (donc pas modifiable par le gestionnaire en l'état), j'ai donc ajouté pour le gestionnaire un champ supplémentaire "panneau d'affichage" qui s'affichera en plus de la description My Maps sur la page de son frigo.
+
+Lorsqu'on se connecte, on a un compte "standard": le seul + est de pouvoir "favoriser" un frigo et ainsi être notifié du changement de contenu et du changement du "panneau d'affichage". L'administrateur du site peut promouvoir un utilisateur "standard" en "gestionnaire" d'un frigo: le gestionnaire peut modifier le contenu du frigo ainsi que son panneau d'affichage. L'administrateur fait cette manipulation sur l'interface admin de Django.
+
+**A faire:**
+- [x] Séance pour discuter du mockup avec la mandante et confirmer la validation du cahier des charges
+- [x] Recommencer le projet de zéro en commençant par les deux app frontend/backend
+
+## Lundi 01.03.21
+
+### Gestion de projet
+Ajout des issues au projet github et début de la [première issue](/HE-Arc/FreeGo/issues/169).
+
+### Séparation backend/frontend
+J'ai réfléchi à l'approche des single files components (fichier .vue) vs vue components "normaux" (fichiers .html). Après quelques tests et recherches, l'approche single file me parait la meilleure pour une séparation claire. J'ai encore un peu de peine à trier ce qui a déjà été fait niveau frontend Django (ce qu'il faut enlever, modifier, garder presque tel quel) et de comment transposer ça en Vue.js. 
+
+### Mockup
+J'ai fait un [mockup](https://www.casimages.com/i/210301052101986144.png.html) minimaliste du site (version desktop) qui m'a permis de me poser quelques questions auxquelles il faudra répondre:
+- Il est facile d'intégrer la map My Maps dans le site, mais est-il possible de pomper les frigos inscrits sur cette map pour peupler la DB ? Si oui, c'est un immense gain de temps pour l'association comme toutes leurs infos seraient directement récupérées depuis My Maps. Dans ce cas, il y a 4 use cases:
+    1. Visiteur non-connecté: voir les frigos et leur contenus
+    2. Visiteur connecté: idem + favoriser des frigos
+    3. Gestionnaire de frigo: idem + modifier le contenu de son/ses frigos
+    4. Administrateur: promouvoir le visiteur connecté au statut de gestionnaire
+- Si ce n'est pas possible, il faut soit rajouter une fonctionnalité à l'administrateur (donc toute l'interface qui va avec): Créer des frigos
+
+Après quelques essais, j'ai constaté qu'on peut ajouter également des photos sur My Maps. Ainsi une autre possibilité est que les photos soient directement mises sur My Maps. Dans ce cas même pas besoin d'une table pour les frigos dans la DB, mais il faut faire confiance que les gestionnaires ne cassent pas la carte My Maps.
+
+**A faire:**
+- [x] Discuter avec le superviseur de l'intégration my maps lors de la séance hebdomadaire
+    - Faire suivre aux mandantes si le gain d'ergonomie leur est bénéfique
+- [ ] Suivre pas à pas [la vidéo de vendredi](https://www.youtube.com/watch?v=7GWKv03Osek) pour accèder le backend depuis le frontend
+
+## Vendredi 26.02.21
+
+### Séparation frontend/backend
+Cette [vidéo](https://www.youtube.com/watch?v=7GWKv03Osek) est exactement ce qu'on veut faire pour séparer le frontend (Vue.js) du backend (Django) avec une API Django REST Framework.
+
+J'ai pas mal feuilleté la [documentation de Vue.js (v2)](https://vuejs.org/v2/guide/) et ai commencé à comprendre comment créer/utiliser des Vue components "monopage" (html, js, css dans un seul fichier .vue). Je cherche comment transposer correctement les templates html de Django dans ces Vue components (le langage de template ('{% %}', etc...) n'est pas interprété dans le .vue)
+
+### API REST
+L'API déjà existante interface les **frigos** ainsi que les **notifications** pour le moment. La vidéo linkée ci-dessus montre comment taper dans l'API depuis le frontend
+
+**A faire:**
+- [ ] Finir la Vue component pour la homepage
+- [ ] Trouver un "bon" moyen de passer des templates html Django au frontend Vue.js
+
+
+## Jeudi 25.02.21
+
+### Planning
+Planning fixé avec ce [diagramme de Gantt](https://ibb.co/Ns3QMTB).
+
+- 2 premières semaines utilisées pour la partie "administrative" du projet (prise de contact, cahier des charges, planning...)
+- l'idée est de montrer un premier état d'avancement le mercredi 17 mars aux mandantes (séparation front/back, carte My Maps intégrée, photos et menus) sur le container préparé par le labinfo (le cas échéant)
+- Ensuite de faire de l'intégration continue des différents objectifs jusqu'au 23 août
+- L'application sera déployée chez Infomaniak durant la semaine du 26 au 30 août 
+- Du 19 au 30 août, rédaction du rapport avec pré-version le 23 (minimum structure du rapport et quelques paragraphes et schémas)
+- la semaine du 3 au 7 avril est exclusivement réservée à la préparation de la soutenance (date à déterminer), éventuellement quelques hotfix de dernière minute...
+
+### Vue.js 
+J'ai installé Vue.js, Node.js, npm... sur ma machine et ai commencé à mettre les mains dans le projet pour séparer le frontend et backend.
+
+J'ai notamment utilisé [cet article](https://www.sitepoint.com/web-app-prototype-django-vue/) pour m'aider à comprendre les tenants et aboutissants de Vue.js, et donc ce qu'il faut concrètement faire pour accomplir ce premier objectif:
+
+- Faire des Vue Components
+- Créer des Vuex.Store() pour accéder à la DB
+- Adapter les templates pour utiliser ces Vuex.Store()
+- S'il y a le temps, utiliser Vue Router (matching de routes nestés dynamiques, donc Single Page Application), mais je voulais d'abord revoir la config url avec Django-REST-Framework
+
+**A faire:**
+- [x] Regarder un tutorial Vue.js
+- [x] Commencer la séparation frontend/backend
+
+
+## Mercredi 24.02.21
+
+### Séance avec les mandantes
+Le [procès-verbal](PV-24.02.21) de la séance explique les décisions prises lors de la séance.
+
+Le cahier des charges mis à jour et le procès-verbal ont été transmis aux mandantes pour validation.
+
+### My Maps
+La mandante m'a transmis la carte [My Maps de Free Go](https://www.google.com/maps/d/u/1/viewer?mid=1hc3fe23eojoXxayFh9kONc6v6ezx558u&ll=46.5560291417113%2C6.539986505267148&z=11).
+
+Visiblement, il est possible de l'intégrer dans un site web comme n'importe quelle [carte Google Map](https://www.businessinsider.fr/us/how-to-embed-google-map).
+
+
+### Planning
+Mise en place presque finie du [diagramme de Gantt](https://www.casimages.com/i/210224045635280668.png.html).
+
+### Hébergement pour le site
+Demande de container Django envoyée au labinfo
+
+**A faire:**
+- [x] Finir le diagramme de Gantt, éventuellement trouver un outil mieux pour le faire
+
+
+## Mardi 23.02.21
+
+### Lecture de [DjangoRestFramework(ViewSets)](https://www.django-rest-framework.org/api-guide/viewsets/)
+Confirmation de mes observations sur la vidéo du lundi 22 avec ajout que la config url est également gérée automatiquement.
+
+J'ai repéré des inconsistances à ce niveau (la configuration url) dans le projet. La liste des frigos se trouve à /list tandis que le frigo 1 se trouve /food/1/list/ (vue utilisateur) et /store/1 (vue administrateur)... Il faudra certainement revoir cette configuration url pour avoir une structure propre.
+
+Ajout de l'[issue #168](/HE-Arc/FreeGo/issues/168) sur le repo.
+
+### Séance avec le mentor
+- Suggestion de donner un type (admin, dev, doc...) et un temps à chaque entrée du journal de bord
+    - Je l'avais fait lors du premier TB et ne suis pas convaincu d'un avantage concret à le faire au niveau du suivi de l'avancement, mis-à-part les stats, monitoring, etc.
+- Poser des questions moins ouvertes/plus ciblées afin d'éviter les oublis sur des questions ouvertes et faciliter le partage de la vision du projet
+    - Très bonne remarque. Je formulerai mes questions pour les rendre plus ciblées
+- Établissement de PV après les séances à faire valider par les mandantes
+    - Rédiger un PV de chaque séance à faire suivre par mail aux mandantes pour validation des décisions prises au cour de la séance. "En l'absence de demande de modification du PV d'ici 7 jours, celui-ci sera considéré comme validé"
+
+### Préparation à la séance avec les mandantes
+**P** = objectifs principaux, **S** = objectifs secondaires
+- Demander une présentation rapide de l'association et une explication un peu plus détaillée du fonctionnement au niveau des frigos (qui fait quoi, comment les frigos sont gérés, etc)
+- Pour quelle raison avoir arrêté de payer l'hébergement du site ?
+- Quand est-ce que le site pourra être hébergé ?
+- Demander si elles ont les credentials du serveur d'hébergement, sinon voir avec Gaël
+* **P2** Quel est le rôle du bénévole ? A quoi doit-il avoir accès ou non ?
+* **P3** Quels informations doivent figurer sur la feuille de nettoyages ? Date, personne qui nettoie
+* **P4** Le gestionnaire du frigo _confirme_ la prise d'aliment par un utilisateur qui a dit avoir récupéré cet aliment ? (l'aliment ne disparait qu'après la confirmation du gestionnaire)
+* **P5** La liste des aliments était trop longue et ennuyeuse à remplir, donc on remplace par une photo et des menus. Quid des aliments "standalone" restant ? Les photos suffisent-elles ?
+* **S2** De quoi souhaite-t-on notifier chaque rôle ? 
+    * Admin: Prise d'aliment par un utilisateur ?
+    * Bénévole: demande de nettoyage envoyée par l'utilisateur ?
+    * Utilisateur: Remplissage d'un frigo 'favori', changement d'horaire ?
+- A laquelle des mandantes s’adresser en cas de question ?
+
+**Séances:**
+- [x] Mercredi 24 février 10h: séance avec les mandantes
+
+**A faire:**
+ - [ ] Fixer le planning
+
+
+## Lundi 22.02.21
+
+### Lecture diagonale de la [documentation Travis](https://docs.travis-ci.com/user/for-beginners/)
+Travis est un outil d'intégration continue. Il sert à déployer régulièrement les petits changements d'un projet directement sur le serveur web de l'application. Il build et teste les changements automatiquement. Si les tests passent, le build est un succès et est déployé sur le serveur web.
+
+Si l'application est effectivement utilisée actuellement, ça serait une très bonne chose de l'utiliser - i.e. quasiment indispensable de faire de l'intégration continue en fait.
+Et même si elle ne l'est pas, on va faire comme si parce que le but du projet est de se rapprocher d'un cas "réel".
+
+### Documentation [SonarCloud](https://sonarcloud.io/documentation)
+Va de pair avec un outil d'intégration continue. Il fait des analyse de code statiques pour s'assurer qu'il n'y ait pas d'erreurs "bêtes" qui pourraient poser ultérieurement problème et ainsi augmenter la qualité générale du code du projet et sa maintenabilité.
+
+### Vidéo [Django REST Framework](https://www.youtube.com/watch?v=Gt6srPibsjo)
+Je n'arrivais pas à lire [DjangoRestFramework(ViewSets)](https://www.django-rest-framework.org/api-guide/viewsets/) du coup j'ai regardé une vidéo pour me donner un peu plus d'intérêt à lire.
+
+De ce que je comprend pour le moment, les Viewsets sont des Views sans methodes get(), post()... mais étant tout de même RESTful en utilisant un Serializer et un Router pour accéder/modifier les models. Ça fait donc le job CRUD sans devoir trop s'en soucier. Je continuerai mes recherches là-dessus.
+
+**Séances:**
+- [x] Mardi 23 février 10h: séance hebdomadaire avec le mentor
+- [ ] Mercredi 24 février 10h: séance avec les mandantes
+
+**A faire:**
+ - [ ] Fixer le planning
+ - [x] Veille technologique [DjangoRestFramework(ViewSets)](https://www.django-rest-framework.org/api-guide/viewsets/)
+
+
+## Jeudi 18.02.21
+
+### Finalisation de la pré-version du cahier des charges et prise de rendez-vous pour la séance avec les mandantes
+Les observations du mentor ont été prises en compte concernant le cahier des charges (explication de l'intérêt de la séparation frontend vs backend dans la section Contraintes et l'ordre de priorité des tâches) et le wiki GitHub du projet (ordre antéchronologique notamment).
+
+Le cahier des charges a été envoyé aux mandantes afin de convenir une séance.
+
+### Questions pour la séance avec les mandantes
+**P** = objectifs principaux, **S** = objectifs secondaires
+* Demander une présentation rapide de l'association et une explication un peu plus détaillée du fonctionnement au niveau des frigos (qui fait quoi, comment les frigos sont gérés, etc)
+* **P2** Quel est le rôle du bénévole ? A quoi doit-il avoir accès ou non ?
+* **P3** Quels informations doivent figurer sur la feuille de nettoyages ?
+* **P4** Le gestionnaire du frigo _confirme_ la prise d'aliment par un utilisateur qui a dit avoir récupéré cet aliment ? (l'aliment ne disparait qu'après la confirmation du gestionnaire)
+* **P5** La liste des aliments était trop longue et ennuyeuse à remplir, donc on remplace par une photo et des menus. Quid des aliments "standalone" restant ? Les photos suffisent-elles ?
+* **S2** De quoi souhaite-t-on notifier chaque rôle ?
+
+### Ajout aux issues des bugs signalés hier et refresh des connaissances sur les [rôles/groupes Django](https://medium.com/djangotube/django-roles-groups-and-permissions-introduction-a54d1070544)
+Également créé un kanban vide pour le suivi du projet.
+
+**A faire:**
+ - [ ] Fixer le planning
+ - [x] Veille technologique Travis, SonarCloud, DjangoRestFramework(ViewSets)
+
+## Mercredi 17.02.21
+
+### Séance "tour d'horizon" avec Gaël
+Il m'a montré les features implémentées dans le projet et on a discuté de nos observations sur l'état du projet afin de pouvoir dresser une liste de ce qu'il y a à améliorer. Le résultat de cette discussion est une première version du [Cahier des charges](cahier-des-charges).
+
+Il y a également quelques bugs que nous avons noté:
+* Le nombre de notifications ne fonctionne pas et semble afficher un nombre aléatoire
+* L'image devant être affichée lorsqu'il n y a pas de connexion à Internet ne s'affiche pas toujours (affichage après un long moment)
+* Lorsque le formulaire de création de frigo est invalide (arrive notamment lorsque le lieux n'est pas trouvé), le champ "image" se vide et l'utilisateur doit remettre l'image
+* Maël avait fait remarquer que le bouton "Contactez-nous" (envoi de mail à l'association depuis l'application en utilisant le mail de l'utilisateur connecté) pouvait poser problème dans certains cas
+* La carte (géolocalisation) revient sur la position de l'utilisateur toutes les x secondes sur android. Ce n'est pas voulu mais ce comportement n'est pas présent sur IOS
+* La version déployée de l'application ne marche pas pour une raison inconnue
+* Les images semblent ralentir considérablement l'application
+
+Suite à cette séance, il me semble bon de me documenter sur les [ViewSets](https://www.django-rest-framework.org/api-guide/viewsets/), Travis et éventuellement SonarCloud qui ont été utilisés jusqu'ici.
+
+### Rédaction de la première version du cahier des charges et début de planning
+La première version du cahier des charges à été envoyée au mentor pour revue avant de contacter les mandantes.
+
+Je pense plutôt partir sur le planning de 12 semaines à plein temps. Cela ferait que le projet se terminera le vendredi 7 mai.
+* La première semaine s'occupe de la part "administrative" (rédaction de cahier des charges, planning, prises de contact, etc)
+* La deuxième est de la documentation préliminaire avant de commencer le projet et définir le "comment" de la résolution des tâches
+* Les 8 suivantes sont le développement effectif des tâches (prévoir quelque chose comme un diagramme de Gantt afin d'assurer le suivi des objectifs)
+* 1-2 semaines sont dédiées à la rédaction du rapport. Des parties du rapport pourraient toutefois êtres rédigées pendant le développement. De même, le présent journal de bord doit pouvoir me faciliter la rédaction finale
+* La dernière semaine est consacrée à la préparation de la présentation
+
+**A faire:**
+ - [x] Prendre en compte les remarques du mentor et adapter le cahier des charges
+ - [x] Prendre contact avec les mandantes afin de fixer une séance au courant de la semaine prochaine
+ - [ ] Fixer le planning
+ - [ ] Veille technologique Travis, SonarCloud, DjangoRestFramework(ViewSets)
+
+
+## Mardi 16.02.21
+
+### Mise en place de l'environnement de travail
+Il faut effectivement utiliser Python 3.8 (3.8.7 dans mon cas) et pas python 3.9. **pipenv** est préféré comme gestionnaire de packages et d'environnements virtuels, à la place des classiques **pip** et **venv**.
+Je peux lancer l'application sans encombre en local.
+
+### Un peu de [lecture](https://realpython.com/pipenv-guide/) sur pipenv
+Le principal avantage de pipenv par rapport à pip + venv est qu'il résout les (sous-)dépendances. Si un projet requiert deux dépendances (d1 et d2, se trouvant dans le `requirements.txt`) qui ont elles-mêmes une (sous-)dépendance commune (d3, *pas* dans le `requirements.txt`) mais pas la même version, ça pose soucis parce qu'on devrait s'embêter à ajouter une version de d3 (une sous-dépendance) satisfaisant d1 et d2 dans le `requirements.txt`. Et si d3 a elle-même d'autres dépendances... c'est vite l'enfer.
+
+### Comportement erratique de l'application déployée sur le serveur Free Go
+En voulant tester la version "live" ([https://application-freego.ch/#!](https://application-freego.ch/#!)). La connexion timeout sur desktop (firefox et chrome). Sur smartphone (android) ça m'affiche d'abord la page "you are offline" (après un temps de chargement anormalement long), la navigation marche - i.e. je peux accéder aux pages [https://application-freego.ch/home](https://application-freego.ch/home), [https://application-freego.ch/list](https://application-freego.ch/list), etc. via les boutons de la navbar. Par contre si je tape les urls précédentes directement dans la barre d'adresse du navigateur, ça ne marche pas. Il y a également du texte blanc qui est affiché (en "sur-impression") sur les pages et qui ne devraient pas être là.
+
+**Suite:** 
+ - [x] Tour d'horizon du projet avec Gaël afin de me montrer ce qui marche ou non actuellement (mercredi 17.02 à 10h)
+ - [x] Continuer le cahier des charges avec les infos de Gaël
+
+
+## Lundi 15.02.21
+
+### Séance de démarrage avec MM. Grunenwald (superviseur),  Pedretti (expert) et Christe
+A l'issue de la séance, il est convenu que les premières tâches à faire sont:
+
+ - Mettre en place l'environnement de travail (lancer le code localement)
+ - Tester le travail de M. Christe afin de démarrer la reprise du projet
+ - Rédiger un cahier des charges ainsi qu'un planning
+ - Relire les [directives sur les TB](https://gitlab-etu.ing.he-arc.ch/isc/documentation/projet-p3-et-bachelor/-/wikis/home)
+ - Organiser une séance avec les mandantes à la fin de la semaine du 22 au 26 avec une préversion du cahier des charges et planning afin de l'adapter et/ou le faire valider
+ 
+Les **séances de suivi hebdomadaires** sont fixées pour le moments aux **mardis matin 10h**.
+Le projet dure **12 semaines**.
+
+### Lecture des directives sur les TB - Point importants supplémentaires
+- Garder les intervenants du projet en CC lors des échanges de mails
+- Proactivité et vérification de l'avancement selon planning
+- Importance de la doc et du journal de bord
+
+### Début de mise en place de l'environnement de travail
+`pip install -r requirements.txt` ne trouve pas la version 4.4.0 de djangorestframework-simplejwt
+https://github.com/SimpleJWT/django-rest-framework-simplejwt/issues/315 
+et Pillow 7.1.1 non plus https://stackoverflow.com/questions/60590809/cannot-pip-install-pillow-7-on-python-3-9
+
+**A faire pour la prochaine**:
+ - [x] Refaire le setup de l'environnement avec python 3.8 au lieu de 3.9
