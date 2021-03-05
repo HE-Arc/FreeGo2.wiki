@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Vendredi 05.03.21
+
+### Création d'un nouveau repo Github
+Import du wiki et des issues, création d'un projet/kanban, etc
+
+
 ## Jeudi 04.03.21
 
 ### Séparation frontend/backend
