@@ -37,10 +37,19 @@ J'ai commencé à me poser la question du CSS et à faire quelques recherches su
 - Populaire => "sur-utilisé" et aspect bootstrap
 - Potentiellement lourd à inclure pour un site mobile first / PWA
 
-
 Je me suis également souvenu du nom du widget auquel je pensais pour répondre à la demande d'avoir le texte d'informations de l'association sur la homepage: un [toast](https://materializecss.com/toasts.html) !
 
 ### Séparation frontend/backend
+La navigation des vues basiques VueJS sont toutes faites selon mockup et le frontend accède au frigos fournis par l'API pour afficher quelques données. Il reste à faire du CSS et faire des formulaires pour la page de contact et la page de gestion du frigo du gestionnaire pour avoir un MVP du frontend.
+
+Le backend fournit les données des frigos "nom, descriptions My Maps, description gestionnaire, liste des menus avec allergènes" au frontend. Il faut encore voir comment accèder aux images et "câbler" un update de la DB avec le formulaire de gestion de frigo du gestionnaire.
+
+**A faire:**
+- [ ] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
+- [ ] Affichage des images des frigos
+- [ ] Formulaire de contact
+- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Faire le CSS
 
 
 ## Vendredi 05.03.21
@@ -93,7 +102,7 @@ L'utilisateur connecté a en plus la possibilité de mettre des frigos en favori
 
 Le gestionnaire est la personne en charge d'un frigo. Il peut modifier les photos du contenu de son frigo, la liste des menus et informations allergéniques et le panneau d'affichage.
 
-#### Séparation entre horaire "normaux" et "spéciaux"
+#### Séparation entre horaires "normaux" et "spéciaux"
 La page "Détails frigo" du mockup a deux boîtes de texte sous le titre. La première est la description issue de google My Maps, modifiable uniquement par le comité de l'association. Elle renseigne notamment les horaires "normaux" du frigo. La seconde est le panneaux d'affichage modifiable par le gestionnaire du frigo. Elle permet au gestionnaire de notifier les utilisateurs ayant mis ce frigo en favoris d'un changement d'horaire exceptionnel.
 
 #### Procédure d'ajout de frigo
@@ -218,8 +227,8 @@ J'ai pas mal feuilleté la [documentation de Vue.js (v2)](https://vuejs.org/v2/g
 L'API déjà existante interface les **frigos** ainsi que les **notifications** pour le moment. La vidéo linkée ci-dessus montre comment taper dans l'API depuis le frontend
 
 **A faire:**
-- [ ] Finir la Vue component pour la homepage
-- [ ] Trouver un "bon" moyen de passer des templates html Django au frontend Vue.js
+- [x] Finir la Vue component pour la homepage
+- [x] Trouver un "bon" moyen de passer des templates html Django au frontend Vue.js
 
 
 ## Jeudi 25.02.21
