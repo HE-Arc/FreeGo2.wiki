@@ -53,7 +53,7 @@ J'ai ajouté l'authentification de l'utilisateur en suivant cette [vidéo](https
 L'utilisateur connecté a un affichage différent de la navbar que l'utilisateur non-connecté (le bouton "favoris" n'est pas affiché pour les non-connectés).
 
 **A faire:**
-- [ ] Faire les autres vues selon mockup, les router et ajouter des boutons pour naviguer
+- [x] Faire les autres vues selon mockup, les router et ajouter des boutons pour naviguer
 - [ ] Tester le KML de lien réseau My Maps
 
 ## Jeudi 04.03.21
@@ -71,7 +71,7 @@ Les components ont un props booléen pour afficher des choses différentes selon
 
 **A faire:**
 - [x] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
-- [ ] Faire les autres vues selon mockup
+- [x] Faire les autres vues selon mockup
 - [ ] Tester le KML de lien réseau My Maps
 
 
@@ -205,7 +205,7 @@ Après quelques essais, j'ai constaté qu'on peut ajouter également des photos 
 **A faire:**
 - [x] Discuter avec le superviseur de l'intégration my maps lors de la séance hebdomadaire
     - Faire suivre aux mandantes si le gain d'ergonomie leur est bénéfique
-- [ ] Suivre pas à pas [la vidéo de vendredi](https://www.youtube.com/watch?v=7GWKv03Osek) pour accèder le backend depuis le frontend
+- [x] Suivre pas à pas [la vidéo de vendredi](https://www.youtube.com/watch?v=7GWKv03Osek) pour accèder le backend depuis le frontend
 
 ## Vendredi 26.02.21
 
