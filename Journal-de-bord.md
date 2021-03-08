@@ -1,5 +1,48 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 08.03.21
+
+### Réflexions CSS
+J'ai commencé à me poser la question du CSS et à faire quelques recherches sur les frameworks possibles. J'en ai retenu 3, dans l'ordre d'intérêt.
+
+**[Materialize](https://materializecss.com/):**
+
+**Avantages:**
+- Mobile-friendly / PWA
+- Fait pour un développement rapide
+
+**Désavantages:**
+- Material design
+
+**[Bulma](https://bulma.io/):**
+
+**Avantages:**
+- Apparemment facile à utiliser même pour quelqu'un qui n'y connait rien en design
+- Pas de javascript donc pas de débordements avec VueJS
+- Assez populaire
+
+**Désavantages:**
+- Apparement moins complet que Bootstrap, notamment au niveau de l'accessibilité
+- Aspect bulma
+
+**[Bootstrap 5](https://getbootstrap.com/docs/5.0/getting-started/introduction/):**
+
+**Avantages:**
+- Populaire => grosse documentation et communauté s'il y a besoin d'aide
+- Bootstrap 5 n'est plus dépendant de jQuery donc il ne devrait pas y a voir de problèmes avec VueJS
+- J'ai un peu d'expérience avec Bootstrap 5 d'un précédant projet en novembre. Je devrai donc être capable d'être à peine plus rapide avec
+
+**Désavantages:**
+- Bootstrap 5 est pour le moment en beta
+- Populaire => "sur-utilisé" et aspect bootstrap
+- Potentiellement lourd à inclure pour un site mobile first / PWA
+
+
+Je me suis également souvenu du nom du widget auquel je pensais pour répondre à la demande d'avoir le texte d'informations de l'association sur la homepage: un [toast](https://materializecss.com/toasts.html) !
+
+### Séparation frontend/backend
+
+
 ## Vendredi 05.03.21
 
 ### Création d'un nouveau repo Github
