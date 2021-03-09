@@ -1,5 +1,27 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 09.03.21
+
+### Séance avec le superviseur et l'expert
+- [x] Ajouter les pdf et images (planning, mockup...) envoyés jusqu'ici par mail au wiki du repo
+- [ ] Prévoir de contacter la mandante d'ici la semaine prochaine pour convenir d'une séance (à priori le 24 mars)
+    - Lui fournir l'ordre du jour avec notamment la validation du mockup par les co-présidentes, la liste des textes descriptifs de l'application (toast de la homepage, etc.)
+    - Qui a accès aux Free Go ? Tout le monde ou bien seulement des gens ayant contacté l'association et fourni des justificatifs pour y avoir accès ?
+- [ ] Documentation de l'API -> se renseigner sur Swagger, apiary
+- [ ] Faire attention à protèger les accès POST, UPGRADE et DELETE de l'API
+- [ ] Framework CSS -> Utiliser Vuetify (material design pour Vue)
+- [ ] Pour le gestionnaire de DB, prendre quelque chose qui supporte la géolocation (certainement postgres)
+
+### Backend
+J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore compris comment les fournir au frontend via l'API. A voir demain matin avec un peu de recul, et demander de l'aide si les pistes que j'explore ne donnent rien.
+
+**A faire:**
+- [ ] Affichage des images des frigos
+- [ ] Formulaire de contact
+- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Faire le CSS
+
+
 ## Lundi 08.03.21
 
 ### Réflexions CSS
@@ -45,7 +67,7 @@ La navigation des vues basiques VueJS sont toutes faites selon mockup et le fron
 Le backend fournit les données des frigos "nom, descriptions My Maps, description gestionnaire, liste des menus avec allergènes" au frontend. Il faut encore voir comment accèder aux images et "câbler" un update de la DB avec le formulaire de gestion de frigo du gestionnaire.
 
 **A faire:**
-- [ ] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
+- [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
 - [ ] Affichage des images des frigos
 - [ ] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
