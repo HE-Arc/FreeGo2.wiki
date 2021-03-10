@@ -2,6 +2,19 @@
 
 ## Mercredi 10.03.21
 
+### Séparation frontend/backend
+J'ai trouvé un moyen d'afficher les images de la DB en passant par l'API qui fournit l'url de l'image. Il y aura certainement des choses à revoir mais ça me va pour une MVP
+
+### Vutify
+J'ai pris en main le framework et ai pu faire une grande partie des components de l'interface pour avoir une utilisation et navigation agréable. 
+
+### Repo github
+J'ai ajouté des issues concernant les points discutés hier lors de la séance.
+
+**A faire:**
+- [ ] Formulaire de contact
+- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
 ## Mardi 09.03.21
@@ -11,10 +24,10 @@
 - [ ] Prévoir de contacter la mandante d'ici la semaine prochaine pour convenir d'une séance (à priori le 24 mars)
     - Lui fournir l'ordre du jour avec notamment la validation du mockup par les co-présidentes, la liste des textes descriptifs de l'application (toast de la homepage, etc.)
     - Qui a accès aux Free Go ? Tout le monde ou bien seulement des gens ayant contacté l'association et fourni des justificatifs pour y avoir accès ?
-- [ ] Documentation de l'API -> se renseigner sur Swagger, apiary
-- [ ] Faire attention à protéger les accès POST, UPGRADE et DELETE de l'API
+- [x] Documentation de l'API -> se renseigner sur Swagger, apiary
+- [x] Faire attention à protéger les accès POST, UPGRADE et DELETE de l'API
 - [x] Framework CSS -> Utiliser Vuetify (material design pour Vue)
-- [ ] Pour le gestionnaire de DB, prendre quelque chose qui supporte la géolocation (certainement postgres)
+- [x] Pour le gestionnaire de DB, prendre quelque chose qui supporte la géolocation (certainement postgres)
 
 ### Backend
 J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore compris comment les fournir au frontend via l'API. A voir demain matin avec un peu de recul, et demander de l'aide si les pistes que j'explore ne donnent rien.
@@ -23,7 +36,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 - [x] Affichage des images des frigos
 - [ ] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
-- [ ] Faire le CSS
+- [x] Faire le CSS
 
 
 ## Lundi 08.03.21
