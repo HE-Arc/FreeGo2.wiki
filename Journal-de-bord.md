@@ -1,5 +1,9 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 10.03.21
+
+
+
 ## Mardi 09.03.21
 
 ### Séance avec le superviseur et l'expert
@@ -8,7 +12,7 @@
     - Lui fournir l'ordre du jour avec notamment la validation du mockup par les co-présidentes, la liste des textes descriptifs de l'application (toast de la homepage, etc.)
     - Qui a accès aux Free Go ? Tout le monde ou bien seulement des gens ayant contacté l'association et fourni des justificatifs pour y avoir accès ?
 - [ ] Documentation de l'API -> se renseigner sur Swagger, apiary
-- [ ] Faire attention à protèger les accès POST, UPGRADE et DELETE de l'API
+- [ ] Faire attention à protéger les accès POST, UPGRADE et DELETE de l'API
 - [ ] Framework CSS -> Utiliser Vuetify (material design pour Vue)
 - [ ] Pour le gestionnaire de DB, prendre quelque chose qui supporte la géolocation (certainement postgres)
 
@@ -16,7 +20,7 @@
 J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore compris comment les fournir au frontend via l'API. A voir demain matin avec un peu de recul, et demander de l'aide si les pistes que j'explore ne donnent rien.
 
 **A faire:**
-- [ ] Affichage des images des frigos
+- [x] Affichage des images des frigos
 - [ ] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
 - [ ] Faire le CSS
