@@ -21,7 +21,7 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 ### Séance avec le superviseur et l'expert
 - [x] Ajouter les pdf et images (planning, mockup...) envoyés jusqu'ici par mail au wiki du repo
-- [ ] Prévoir de contacter la mandante d'ici la semaine prochaine pour convenir d'une séance (à priori le 24 mars)
+- [x] Prévoir de contacter la mandante d'ici la semaine prochaine pour convenir d'une séance (à priori le 24 mars)
     - Lui fournir l'ordre du jour avec notamment la validation du mockup par les co-présidentes, la liste des textes descriptifs de l'application (toast de la homepage, etc.)
     - Qui a accès aux Free Go ? Tout le monde ou bien seulement des gens ayant contacté l'association et fourni des justificatifs pour y avoir accès ?
 - [x] Documentation de l'API -> se renseigner sur Swagger, apiary
