@@ -13,7 +13,7 @@
     - Qui a accès aux Free Go ? Tout le monde ou bien seulement des gens ayant contacté l'association et fourni des justificatifs pour y avoir accès ?
 - [ ] Documentation de l'API -> se renseigner sur Swagger, apiary
 - [ ] Faire attention à protéger les accès POST, UPGRADE et DELETE de l'API
-- [ ] Framework CSS -> Utiliser Vuetify (material design pour Vue)
+- [x] Framework CSS -> Utiliser Vuetify (material design pour Vue)
 - [ ] Pour le gestionnaire de DB, prendre quelque chose qui supporte la géolocation (certainement postgres)
 
 ### Backend
