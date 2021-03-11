@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 11.03.21
+
+### Frontend
+J'ai fait le formulaire de la page de contact (pour envoyer un mail à l'association) en utilisant vuelidate.
+
+
 ## Mercredi 10.03.21
 
 ### Séparation frontend/backend
@@ -12,7 +18,7 @@ J'ai pris en main le framework et ai pu faire une grande partie des components d
 J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 **A faire:**
-- [ ] Formulaire de contact
+- [x] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
@@ -34,7 +40,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 
 **A faire:**
 - [x] Affichage des images des frigos
-- [ ] Formulaire de contact
+- [x] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
 - [x] Faire le CSS
 
@@ -85,10 +91,10 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 
 **A faire:**
 - [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
-- [ ] Affichage des images des frigos
-- [ ] Formulaire de contact
+- [x] Affichage des images des frigos
+- [x] Formulaire de contact
 - [ ] Formulaire de gestion du frigo puis update des données
-- [ ] Faire le CSS
+- [x] Faire le CSS
 
 
 ## Vendredi 05.03.21
