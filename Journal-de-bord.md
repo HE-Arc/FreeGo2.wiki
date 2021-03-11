@@ -20,6 +20,18 @@ Je me pose également la question d'une facturation éventuelle pour l'[utilisat
 
 Sinon, l'[issue de l'API MyMaps](https://issuetracker.google.com/issues/35820262) a été ré-ouverte il y a quelques semaines. Peut-être que dans le futur on pourra faire plus direct pour afficher la carte de l'association directement avec une potentielle API My Maps.
 
+Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. Ça commence à marcher. Les Free Go son "cliquables" et ouvrent une petite fenêtre avec les noms et descriptions de My Maps.
+
+[[/images/screenshotKML.png|alt=MyMaps]]
+
+### Divers
+Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à coder et que je pars de zéro je ne vois pour le moment pas d'intèrêt à créer d'autres branches. Cela changera quand j'aurai une MVP où je créerai des branches dépendant l'issue sur laquelle je travaille pour le moment, ou lorsque je commencerai l'intégration continue, dépendant ce qui arrivera en premier. J'ai également pu me connecter au container mis à disposition par le labinfo mais je n'y ai pas encore plus touché que ça.
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [ ] Import du .kml sur la DB
+
 
 ## Mercredi 10.03.21
 
@@ -34,7 +46,7 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 **A faire:**
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
@@ -56,7 +68,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 **A faire:**
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 
@@ -108,7 +120,7 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 - [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 
@@ -123,7 +135,7 @@ L'utilisateur connecté a un affichage différent de la navbar que l'utilisateur
 
 **A faire:**
 - [x] Faire les autres vues selon mockup, les router et ajouter des boutons pour naviguer
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 ## Jeudi 04.03.21
 
@@ -141,7 +153,7 @@ Les components ont un props booléen pour afficher des choses différentes selon
 **A faire:**
 - [x] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
 - [x] Faire les autres vues selon mockup
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 
 ## Mercredi 03.03.21
@@ -176,7 +188,7 @@ Le cahier des charges et le planning ont été validés par le superviseur. Je l
 
 **A faire:**
 - [x] Faire fonctionner l'application séparée front/back avec des données fictives dans un premier temps
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 
 ## Mardi 02.03.21
