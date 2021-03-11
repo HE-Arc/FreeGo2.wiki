@@ -3,7 +3,22 @@
 ## Jeudi 11.03.21
 
 ### Frontend
-J'ai fait le formulaire de la page de contact (pour envoyer un mail à l'association) en utilisant vuelidate.
+J'ai fait le formulaire de la page de contact (pour envoyer un mail à l'association) en utilisant vuelidate. La page de login a également été refaite de la même manière.
+
+### Intégration My Maps
+J'ai suivi [cette vidéo](https://www.youtube.com/watch?v=KARBEHUyooM) pour pour utiliser l'API Google Maps et embed correctement une carte. Le problème en voulant embed la carte My Maps directement est que on a accès à rien, la carte est zoomed out, pas centrée, une entête envahissante...
+
+[[/images/screenshotMyMaps.png|alt=MyMaps]]
+
+Alors que la version avec l'API et vue2-google-maps est bien plus propre.
+
+[[/images/screenshotMaps.png|alt=Maps]]
+
+Je pense qu'il devrait être possible de transposer les informations du .kml de My Maps pour les afficher sur la carte Maps via l'API mais c'est à creuser.
+
+Je me pose également la question d'une facturation éventuelle pour l'[utilisation de l'API Google Map](https://cloud.google.com/maps-platform/pricing/sheet). Je suis un peu confus sur ce qu'on a besoin dans ce projet et les SKU de l'API. Je pense qu'on aura de toutes façons pas besoin de quelque chose de plus évolué que "Dynamic Maps" (si ça se trouve "Embed" suffirait) donc 28'000 chargements mensuels avant d'être facturé. À tester/réfléchir combien de chargements un utiisateurs lambda représente et combien d'utilisateurs l'application a/aura.
+
+Sinon, l'[issue de l'API MyMaps](https://issuetracker.google.com/issues/35820262) a été ré-ouverte il y a quelques semaines. Peut-être que dans le futur on pourra faire plus direct pour afficher la carte de l'association directement avec une potentielle API My Maps.
 
 
 ## Mercredi 10.03.21
