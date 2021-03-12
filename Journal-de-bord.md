@@ -5,6 +5,10 @@
 ### Frontend - overlay sur la homepage
 Ajout d'un ovelay pour afficher le texte de présentation de l'association. Il est encore buggé dans le sens où il s'affiche encore par défaut pour un utilisateur connecté et où le bouton n'est pas placé au bon endroit (en-dessous de la map pour le moment, mais je le veux par-dessus la map) (cf. [issue 19](/HE-Arc/FreeGo2/issues/19) et [issue 20](/HE-Arc/FreeGo2/issues/20)).
 
+### Gestionnaire de base de données
+Je suis passé à postgres en local. En fait côté django il faut just modifier settings.py et `pip install psycopg2`, le plus compliqué c'est limite d'installer postgres et créer la db en local. Je pense qu'il sera possible de commencer à écrire un script de déploiement pour la semaine prochaine.
+
+
 
 
 ## Jeudi 11.03.21
