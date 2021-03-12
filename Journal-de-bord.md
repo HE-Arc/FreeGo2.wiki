@@ -31,7 +31,7 @@ Je me pose également la question d'une facturation éventuelle pour l'[utilisat
 
 Sinon, l'[issue de l'API MyMaps](https://issuetracker.google.com/issues/35820262) a été ré-ouverte il y a quelques semaines. Peut-être que dans le futur on pourra faire plus direct pour afficher la carte de l'association directement avec une potentielle API My Maps.
 
-Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. Ça commence à marcher. Les Free Go son "cliquables" et ouvrent une petite fenêtre avec les noms et descriptions de My Maps.
+Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. Ça commence à marcher. Les Free Go sont "cliquables" et ouvrent une petite fenêtre avec les noms et descriptions de My Maps.
 
 [[/images/screenshotKML.png|alt=MyMaps]]
 
