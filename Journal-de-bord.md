@@ -8,7 +8,17 @@ Ajout d'un ovelay pour afficher le texte de présentation de l'association. Il e
 ### Gestionnaire de base de données
 Je suis passé à postgres en local. En fait côté django il faut just modifier settings.py et `pip install psycopg2`, le plus compliqué c'est limite d'installer postgres et créer la db en local. Je pense qu'il sera possible de commencer à écrire un script de déploiement pour la semaine prochaine.
 
+### Fichier kml
+J'ai fait un script python qui utilise les modules requests et pykml pour attraper le fichier kml de My Maps puis le parser pour récupèrer les données des frigos et enfin modifier la DB en utilisant l'ORM Django.
 
+L'idée est d'executer ce script avec cron (toutes les nuits me semble un bon compromis) pour que les données de la DB correspondent aux données de My Maps et éviter une manipulation supplémentaire aux mandantes lors de l'ajout de nouveaux frigos ou modifications d'horaires sur la My Maps. L'inconvénient est qu'il faut attendre une journée avant que le changement soit visible dans l'application.
+
+Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django custom](https://docs.djangoproject.com/en/dev/howto/custom-management-commands/) pour pouvoir utiliser l'ORM depuis ce script dont je souhaite faire une cron task. Autrement le script me dit que les settings django ne sont pas configurés.
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
 
 ## Jeudi 11.03.21
@@ -41,7 +51,7 @@ Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à code
 **A faire:**
 - [ ] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Import du .kml sur la DB
+- [x] Import du .kml sur la DB
 
 
 ## Mercredi 10.03.21
