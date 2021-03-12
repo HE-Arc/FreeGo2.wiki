@@ -1,5 +1,10 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Vendredi 12.03.21
+
+### Frontend - overlay sur la homepage
+Ajout d'un ovelay pour afficher le texte de présentation de l'association. Il est encore buggé dans le sens où il s'affiche encore par défaut pour un utilisateur connecté et où le bouton n'est pas placé au bon endroit (en-dessous de la map pour le moment, mais je le veux par-dessus la map) (cf. [issue 19](/HE-Arc/FreeGo2/issues/19) et [issue 20](/HE-Arc/FreeGo2/issues/20))
+
 ## Jeudi 11.03.21
 
 ### Frontend
