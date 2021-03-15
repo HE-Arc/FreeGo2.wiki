@@ -10,16 +10,15 @@ Les données du kml pour chaque frigo sont: nom, description, coordonnées. La d
 Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier nom et description des frigos qui matchent. Ajouter les frigos du KML n'existant pas dans la DB. Supprimer les frigos de la DB qui ne sont pas présents dans le kml. **Inconvénients:** Un frigo qui se déplace est "perdu" (il faudra lui remettre un gestionnaire, et le gestionnaire devra re-remplir sa description, le contenu et les photos), il ne peut pas y avoir deux frigos au mêmes coordonnées (précision dépend du geohash, le cas échéant).
 
 ### Frontend: formulaire du gestionnaire
+On a un formulaire avec les champs des menus et de description (text areas). Il reste à faire le champs pour les photos.
 
 ### Frontend: vue du frigo
 Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir cliquer dessus pour l'avoir en plein écran et revoir les v-container/row/col pour avoir un affichage propre.
 
 [[/images/fridgeVueCarousel.png|alt=FridgeVueCarousel]]
 
-### Ordre du jour pour la prochaine séance avec la mandante
-
 **A faire:**
-- [ ] Formulaire de gestion du frigo
+- [ ] Formulaire de gestion du frigo - photos
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
@@ -42,7 +41,7 @@ L'idée est d'executer ce script avec cron (toutes les nuits me semble un bon co
 Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django custom](https://docs.djangoproject.com/en/dev/howto/custom-management-commands/) pour pouvoir utiliser l'ORM depuis ce script dont je souhaite faire une cron task. Autrement le script me dit que les settings django ne sont pas configurés.
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
