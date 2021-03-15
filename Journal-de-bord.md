@@ -12,6 +12,9 @@ Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier
 ### Frontend: formulaire du gestionnaire
 
 ### Frontend: vue du frigo
+Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir cliquer dessus pour l'avoir en plein écran et revoir les v-container/row/col pour avoir un affichage propre.
+
+[[/images/fridgeVueCarousel.png|alt=FridgeVueCarousel]]
 
 ### Ordre du jour pour la prochaine séance avec la mandante
 
