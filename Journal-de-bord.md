@@ -1,5 +1,12 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 15.03.21
+
+### Mise à jour de la DB selon fichier kml
+
+***
+
+
 ## Vendredi 12.03.21
 
 ### Frontend - overlay sur la homepage
@@ -143,6 +150,8 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 - [x] Formulaire de contact
 - [ ] Formulaire de gestion du frigo
 - [x] Faire le CSS
+
+***
 
 
 ## Vendredi 05.03.21
@@ -309,6 +318,9 @@ Après quelques essais, j'ai constaté qu'on peut ajouter également des photos 
     - Faire suivre aux mandantes si le gain d'ergonomie leur est bénéfique
 - [x] Suivre pas à pas [la vidéo de vendredi](https://www.youtube.com/watch?v=7GWKv03Osek) pour accèder le backend depuis le frontend
 
+***
+
+
 ## Vendredi 26.02.21
 
 ### Séparation frontend/backend
@@ -438,6 +450,9 @@ De ce que je comprend pour le moment, les Viewsets sont des Views sans methodes 
  - [ ] Fixer le planning
  - [x] Veille technologique [DjangoRestFramework(ViewSets)](https://www.django-rest-framework.org/api-guide/viewsets/)
 
+
+
+***
 
 ## Jeudi 18.02.21
 
