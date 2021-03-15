@@ -1,5 +1,49 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 15.03.21
+
+### Mise à jour de la DB selon fichier kml
+La question est "Comment identifier quel frigo du fichier kml correspond à quel frigo de la DB ?"
+
+Les données du kml pour chaque frigo sont: nom, description, coordonnées. La description change régulièrement, je suspecte le nom de changer également (pas à l'abri de mal orthographier le nom du lieu). Je pense que les coordonnées sont le moins susceptibles de changer donc j'aurai tendance à utiliser ça comme identifiant, peut-être avec un [geohash](https://docs.djangoproject.com/en/3.1/ref/contrib/gis/functions/#django.contrib.gis.db.models.functions.GeoHash).
+
+Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier nom et description des frigos qui matchent. Ajouter les frigos du KML n'existant pas dans la DB. Supprimer les frigos de la DB qui ne sont pas présents dans le kml. **Inconvénients:** Un frigo qui se déplace est "perdu" (il faudra lui remettre un gestionnaire, et le gestionnaire devra re-remplir sa description, le contenu et les photos), il ne peut pas y avoir deux frigos au mêmes coordonnées (précision dépend du geohash, le cas échéant).
+
+### Frontend: formulaire du gestionnaire
+
+### Frontend: vue du frigo
+
+### Ordre du jour pour la prochaine séance avec la mandante
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+
+***
+
+
+## Vendredi 12.03.21
+
+### Frontend - overlay sur la homepage
+Ajout d'un ovelay pour afficher le texte de présentation de l'association. Il est encore buggé dans le sens où il s'affiche encore par défaut pour un utilisateur connecté et où le bouton n'est pas placé au bon endroit (en-dessous de la map pour le moment, mais je le veux par-dessus la map) (cf. [issue 19](/HE-Arc/FreeGo2/issues/19) et [issue 20](/HE-Arc/FreeGo2/issues/20)).
+
+### Gestionnaire de base de données
+Je suis passé à postgres en local. En fait côté django il faut just modifier settings.py et `pip install psycopg2`, le plus compliqué c'est limite d'installer postgres et créer la db en local. Je pense qu'il sera possible de commencer à écrire un script de déploiement pour la semaine prochaine.
+
+### Fichier kml
+J'ai fait un script python qui utilise les modules requests et pykml pour attraper le fichier kml de My Maps puis le parser pour récupèrer les données des frigos et enfin modifier la DB en utilisant l'ORM Django.
+
+L'idée est d'executer ce script avec cron (toutes les nuits me semble un bon compromis) pour que les données de la DB correspondent aux données de My Maps et éviter une manipulation supplémentaire aux mandantes lors de l'ajout de nouveaux frigos ou modifications d'horaires sur la My Maps. L'inconvénient est qu'il faut attendre une journée avant que le changement soit visible dans l'application.
+
+Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django custom](https://docs.djangoproject.com/en/dev/howto/custom-management-commands/) pour pouvoir utiliser l'ORM depuis ce script dont je souhaite faire une cron task. Autrement le script me dit que les settings django ne sont pas configurés.
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+
+
 ## Jeudi 11.03.21
 
 ### Frontend
@@ -20,6 +64,18 @@ Je me pose également la question d'une facturation éventuelle pour l'[utilisat
 
 Sinon, l'[issue de l'API MyMaps](https://issuetracker.google.com/issues/35820262) a été ré-ouverte il y a quelques semaines. Peut-être que dans le futur on pourra faire plus direct pour afficher la carte de l'association directement avec une potentielle API My Maps.
 
+Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. Ça commence à marcher. Les Free Go sont "cliquables" et ouvrent une petite fenêtre avec les noms et descriptions de My Maps.
+
+[[/images/screenshotKML.png|alt=MyMaps]]
+
+### Divers
+Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à coder et que je pars de zéro je ne vois pour le moment pas d'intèrêt à créer d'autres branches. Cela changera quand j'aurai une MVP où je créerai des branches dépendant l'issue sur laquelle je travaille pour le moment, ou lorsque je commencerai l'intégration continue, dépendant ce qui arrivera en premier. J'ai également pu me connecter au container mis à disposition par le labinfo mais je n'y ai pas encore plus touché que ça.
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Import du .kml sur la DB
+
 
 ## Mercredi 10.03.21
 
@@ -34,7 +90,7 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 **A faire:**
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
@@ -56,7 +112,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 **A faire:**
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 
@@ -108,8 +164,10 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 - [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo puis update des données
+- [ ] Formulaire de gestion du frigo
 - [x] Faire le CSS
+
+***
 
 
 ## Vendredi 05.03.21
@@ -123,7 +181,7 @@ L'utilisateur connecté a un affichage différent de la navbar que l'utilisateur
 
 **A faire:**
 - [x] Faire les autres vues selon mockup, les router et ajouter des boutons pour naviguer
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 ## Jeudi 04.03.21
 
@@ -141,7 +199,7 @@ Les components ont un props booléen pour afficher des choses différentes selon
 **A faire:**
 - [x] Création de compte pour faire marcher les components en situation "réelle". Peut-être la [partie 2 de la vidéo](https://www.youtube.com/watch?v=iuZViCeW0JM) sera utile ?
 - [x] Faire les autres vues selon mockup
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 
 ## Mercredi 03.03.21
@@ -176,7 +234,7 @@ Le cahier des charges et le planning ont été validés par le superviseur. Je l
 
 **A faire:**
 - [x] Faire fonctionner l'application séparée front/back avec des données fictives dans un premier temps
-- [ ] Tester le KML de lien réseau My Maps
+- [x] Tester le KML de lien réseau My Maps
 
 
 ## Mardi 02.03.21
@@ -275,6 +333,9 @@ Après quelques essais, j'ai constaté qu'on peut ajouter également des photos 
 - [x] Discuter avec le superviseur de l'intégration my maps lors de la séance hebdomadaire
     - Faire suivre aux mandantes si le gain d'ergonomie leur est bénéfique
 - [x] Suivre pas à pas [la vidéo de vendredi](https://www.youtube.com/watch?v=7GWKv03Osek) pour accèder le backend depuis le frontend
+
+***
+
 
 ## Vendredi 26.02.21
 
@@ -405,6 +466,9 @@ De ce que je comprend pour le moment, les Viewsets sont des Views sans methodes 
  - [ ] Fixer le planning
  - [x] Veille technologique [DjangoRestFramework(ViewSets)](https://www.django-rest-framework.org/api-guide/viewsets/)
 
+
+
+***
 
 ## Jeudi 18.02.21
 
