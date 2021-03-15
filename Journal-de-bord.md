@@ -9,6 +9,17 @@ Les données du kml pour chaque frigo sont: nom, description, coordonnées. La d
 
 Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier nom et description des frigos qui matchent. Ajouter les frigos du KML n'existant pas dans la DB. Supprimer les frigos de la DB qui ne sont pas présents dans le kml. **Inconvénients:** Un frigo qui se déplace est "perdu" (il faudra lui remettre un gestionnaire, et le gestionnaire devra re-remplir sa description, le contenu et les photos), il ne peut pas y avoir deux frigos au mêmes coordonnées (précision dépend du geohash, le cas échéant).
 
+### Formulaire du gestionnaire
+
+### Frontend: vue du frigo
+
+### Ordre du jour pour la prochaine séance avec la mandante
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo
+- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+
 ***
 
 
