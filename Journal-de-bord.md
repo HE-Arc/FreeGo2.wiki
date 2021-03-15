@@ -3,6 +3,11 @@
 ## Lundi 15.03.21
 
 ### Mise à jour de la DB selon fichier kml
+La question est "Comment identifier quel frigo du fichier kml correspond à quel frigo de la DB ?"
+
+Les données du kml pour chaque frigo sont: nom, description, coordonnées. La description change régulièrement, je suspecte le nom de changer également (pas à l'abri de mal orthographier le nom du lieu). Je pense que les coordonnées sont le moins susceptibles de changer donc j'aurai tendance à utiliser ça comme identifiant, peut-être avec un [geohash](https://docs.djangoproject.com/en/3.1/ref/contrib/gis/functions/#django.contrib.gis.db.models.functions.GeoHash).
+
+Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier nom et description des frigos qui matchent. Ajouter les frigos du KML n'existant pas dans la DB. Supprimer les frigos de la DB qui ne sont pas présents dans le kml. **Inconvénients:** Un frigo qui se déplace est "perdu" (il faudra lui remettre un gestionnaire, et le gestionnaire devra re-remplir sa description, le contenu et les photos), il ne peut pas y avoir deux frigos au mêmes coordonnées (précision dépend du geohash, le cas échéant).
 
 ***
 
