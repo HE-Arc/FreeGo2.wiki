@@ -84,7 +84,7 @@ Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à code
 ### Séparation frontend/backend
 J'ai trouvé un moyen d'afficher les images de la DB en passant par l'API qui fournit l'url de l'image. Il y aura certainement des choses à revoir mais ça me va pour une MVP
 
-### Vutify
+### Vuetify
 J'ai pris en main le framework et ai pu faire une grande partie des components de l'interface pour avoir une utilisation et navigation agréable. 
 
 ### Repo github
