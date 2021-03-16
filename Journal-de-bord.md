@@ -1,5 +1,42 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 16.03.21
+
+### Séance avec le superviseur
+Ce qui a été fait lors de la dernière semaine:
+- Vuetify
+- Images exposées par l'API
+- Utilisation de Google Maps API pour la carte
+- DB postgis avec coordonnées géographiques
+- Ecriture d'un script python pour récupèrer le .kml de My Maps et peupler la DB
+-> Première milestone (MVP) atteinte
+
+Ce qui a été discuté:
+- Utiliser Open Street Map à la place de Google Maps API
+- Pour identifier les frigos lors de l'update des données de la DB avec le .kml, il ne faut pas faire une égalité stricte mais un seuil
+- Eclaircir avec la mandante comment se passent les changements de frigos lorsqu'elle modifie la My Maps
+- Est-ce que deux frigos peuvent être très proches ? A voir avec la mandante
+
+La suite du projet:
+- Déploiement (script à la main ?, Github actions ?, Capistrano ?)
+- Vuetify (correction des bugs, utilisation des v-container, treeview pour le json...)
+- Système de notifications
+- Documentation de l'API avec Swagger, APIary (tâche à décomposer: comment faire mieux qu'avant ?)
+
+### Google Maps API
+J'ai continué à chercher des infos pour me faire une idée du nombre de chargements de cartes et de quelles cartes seraient utilisées dans notre cas mais je n'arrive pas vraiment à comprendre et me faire une idée. Je pense plutôt passer à Open Street Map.
+
+### Planification de la prochaine séance avec la mandante
+L'[ordre du jour du jour](ordre-du-jour-24-mars-2021) a été envoyé à la mandante. La séance est proposée pour le mercredi 24 mars.
+
+### Ajout d'issues
+J'ai ajouté des issues pour les différents bugs à corriger et amélioration à faire après avoir atteint ce MVP.
+
+**A faire:**
+- [ ] Formulaire de gestion du frigo - photos
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+
 ## Lundi 15.03.21
 
 ### Mise à jour de la DB selon fichier kml
@@ -19,7 +56,7 @@ Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir
 
 **A faire:**
 - [ ] Formulaire de gestion du frigo - photos
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 ***
@@ -42,7 +79,7 @@ Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django c
 
 **A faire:**
 - [x] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
 
@@ -75,7 +112,7 @@ Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à code
 
 **A faire:**
 - [x] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [x] Import du .kml sur la DB
 
 
@@ -93,7 +130,7 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 **A faire:**
 - [x] Formulaire de contact
 - [x] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
 ## Mardi 09.03.21
