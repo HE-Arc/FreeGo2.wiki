@@ -20,7 +20,7 @@ Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir
 **A faire:**
 - [ ] Formulaire de gestion du frigo - photos
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 ***
 
@@ -74,7 +74,7 @@ Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. �
 Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à coder et que je pars de zéro je ne vois pour le moment pas d'intèrêt à créer d'autres branches. Cela changera quand j'aurai une MVP où je créerai des branches dépendant l'issue sur laquelle je travaille pour le moment, ou lorsque je commencerai l'intégration continue, dépendant ce qui arrivera en premier. J'ai également pu me connecter au container mis à disposition par le labinfo mais je n'y ai pas encore plus touché que ça.
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [x] Import du .kml sur la DB
 
@@ -92,7 +92,7 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 **A faire:**
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
@@ -114,7 +114,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 **A faire:**
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 
@@ -166,7 +166,7 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 - [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 ***
