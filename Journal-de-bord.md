@@ -7,6 +7,14 @@ Révision de la structure DOM de la partie vuetify pour corriger les problèmes 
 
 Ajout d'un file input pour les photos dans le formulaire du gestionnaire, il y a également une preview de l'image mais pour le moment une seule photos est visible en preview (même si le champs accepte plusieures photos).
 
+### API REST
+J'ai commencé à réfléchir concrètement quels endpoints sont nécessaires par rapport aux pages affichées par le frontend.
+1. /fridge/x et /manage doivent taper dans un endpoint qui expose toutes les informations du frigo x ou géré par l'utilisateur
+2. /favorites doit exposer name et éventuellement une des deux descriptions de tous les frigos "favoris"
+3. /images/x certainement nécessaire mais à voir comment ça se passe avec base 64
+4. /notifications ? Je pense qu'il y aura une table "favorites" dans la DB avec id d'un utilisateur et id d'un frigo, puis une autre table "notifications" avec id d'un favoris (couple user-fridge) et la notif. Chaque notification sera dans cette table
+5. /home ? Avec la sectorisation des frigos, il faudra un endpoint pour exposer ceux qui sont dans un certain rayon
+
 
 ## Mardi 16.03.21
 
