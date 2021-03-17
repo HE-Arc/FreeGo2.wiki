@@ -1,5 +1,13 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 17.03.21
+
+### Frontend
+Révision de la structure DOM de la partie vuetify pour corriger les problèmes de components qui se retrouvaient derrière l'app-bar ou la navbar. Le frontend utilise maintenant correctement v-container/row/col pour afficher les components.
+
+Ajout d'un file input pour les photos dans le formulaire du gestionnaire, il y a également une preview de l'image mais pour le moment une seule photos est visible en preview (même si le champs accepte plusieures photos).
+
+
 ## Mardi 16.03.21
 
 ### Séance avec le superviseur
@@ -33,7 +41,7 @@ L'[ordre du jour du jour](ordre-du-jour-24-mars-2021) a été envoyé à la mand
 J'ai ajouté des issues pour les différents bugs à corriger et amélioration à faire après avoir atteint ce MVP.
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo - photos
+- [x] Formulaire de gestion du frigo - photos
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
@@ -55,7 +63,7 @@ Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir
 [[/images/fridgeVueCarousel.png|alt=FridgeVueCarousel]]
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo - photos
+- [x] Formulaire de gestion du frigo - photos
 - [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
