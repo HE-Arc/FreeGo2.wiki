@@ -7,6 +7,13 @@ Problème du treeview résolu, il faut que les keys du json/dict soient *items* 
 
 Ajout de champs dynamiques au formulaire de gestion du frigo pour ajouter les menus et allergènes.
 
+### Backend
+Ajout d'une table Favorite et exposition via l'API. Je me suis également rendu compte qu'il faudrait ajouter un champ "manager" pour les frigo, parce que la vue ManageFridge (formulaire du gestionnaire) aurait besoin d'être pré-remplie avec les données déjà présentes sur la DB.
+
+**A faire:**
+- [ ] Déploiement
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
 
 ## Mercredi 17.03.21
 
