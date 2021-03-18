@@ -5,6 +5,8 @@
 ### Frontend
 Problème du treeview résolu, il faut que les keys du json/dict soient *items* à la racine puis *name* et *children* dans les noeuds en dessous.
 
+Ajout de champs dynamiques au formulaire de gestion du frigo pour ajouter les menus et allergènes.
+
 
 ## Mercredi 17.03.21
 
