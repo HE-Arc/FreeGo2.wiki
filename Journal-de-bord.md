@@ -5,8 +5,11 @@
 ### Config Django
 J'ai ajouté une configuration minimale pour ne pas donner la clé secrète du projet en utilisan [django-environ](https://django-environ.readthedocs.io/en/latest/). J'ai également lu quelques [articles](https://djangostars.com/blog/configuring-django-settings-best-practices/) sur le sujet comme c'est un sujet important auxquel je ne me suis pas encore spécialement intéressé.
 
+### Début de déploiement
+J'ai clone le projet sur le container et install les packages via pipenv, gdal pose encore problème. Il faut aussi set up la DB.
+
 **A faire:**
-- [ ] Déploiement
+- [ ] Déploiement - DB
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
@@ -21,7 +24,7 @@ Ajout de champs dynamiques au formulaire de gestion du frigo pour ajouter les me
 Ajout d'une table Favorite et exposition via l'API. Je me suis également rendu compte qu'il faudrait ajouter un champ "manager" pour les frigo, parce que la vue ManageFridge (formulaire du gestionnaire) aurait besoin d'être pré-remplie avec les données déjà présentes sur la DB.
 
 **A faire:**
-- [ ] Déploiement
+- [x] Déploiement
 - [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
