@@ -1,6 +1,16 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
-## Jeudi 18.03
+## Vendredi 19.03.21
+
+### Config Django
+J'ai ajouté une configuration minimale pour ne pas donner la clé secrète du projet en utilisan [django-environ](https://django-environ.readthedocs.io/en/latest/). J'ai également lu quelques [articles](https://djangostars.com/blog/configuring-django-settings-best-practices/) sur le sujet comme c'est un sujet important auxquel je ne me suis pas encore spécialement intéressé.
+
+**A faire:**
+- [ ] Déploiement
+- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+
+## Jeudi 18.03.21
 
 ### Frontend
 Problème du treeview résolu, il faut que les keys du json/dict soient *items* à la racine puis *name* et *children* dans les noeuds en dessous.
