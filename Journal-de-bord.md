@@ -11,7 +11,7 @@ Enfin, toutes les entrées de la table Fridge qui n'ont pas été touchées par 
 ### Déploiement
 Erreur avec la DB après l'installation de geos, proj4, gdal, postgis depuis les sources: `django.db.utils.OperationalError: could not open extension control file "/usr/local/share/postgresql/extension/postgis.control": No such file or directory.`
 
-J'ai certainement mal installé quelque chose. J'ai demandé de l'aide au mentor/expert.
+Certainement que quelque chose est mal installé. J'ai demandé de l'aide au mentor/expert.
 
 **A faire:**
 - [ ] Déploiement - DB
