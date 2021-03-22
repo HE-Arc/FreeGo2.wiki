@@ -9,9 +9,9 @@ Le script d'update de la DB (qui devra être lancé toutes les nuits pour update
 Enfin, toutes les entrées de la table Fridge qui n'ont pas été touchées par le script sont supprimées
 
 ### Déploiement
-Erreur avec la postgis: `django.db.utils.OperationalError: could not open extension control file "/usr/local/share/postgresql/extension/postgis.control": No such file or directory.`
+Erreur avec la DB après l'installation de geos, proj4, gdal, postgis depuis les sources: `django.db.utils.OperationalError: could not open extension control file "/usr/local/share/postgresql/extension/postgis.control": No such file or directory.`
 
-J'ai certainement mal installé quelque chose.
+J'ai certainement mal installé quelque chose. J'ai demandé de l'aide au mentor/expert.
 
 **A faire:**
 - [ ] Déploiement - DB
