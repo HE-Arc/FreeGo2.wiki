@@ -1,5 +1,24 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 22.03.21
+
+### Script d'update de la DB
+Le script d'update de la DB (qui devra être lancé toutes les nuits pour update la DB en fonction du kml) est un peu plus intelligent qu'avant. Il récupère les frigosDB se trouvant à moins de 10m du frigoKML:
+* s'il n'y en a pas, le frigo est créé dans la DB
+* s'il y en a un, les nom et description sont mis à jour
+Enfin, toutes les entrées de la table Fridge qui n'ont pas été touchées par le script sont supprimées
+
+### Déploiement
+Erreur avec la postgis: `django.db.utils.OperationalError: could not open extension control file "/usr/local/share/postgresql/extension/postgis.control": No such file or directory.`
+
+J'ai certainement mal installé quelque chose.
+
+**A faire:**
+- [ ] Déploiement - DB
+
+
+***
+
 ## Vendredi 19.03.21
 
 ### Config Django
@@ -10,7 +29,7 @@ J'ai clone le projet sur le container et install les packages via pipenv, gdal p
 
 **A faire:**
 - [ ] Déploiement - DB
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
 ## Jeudi 18.03.21
@@ -25,7 +44,7 @@ Ajout d'une table Favorite et exposition via l'API. Je me suis également rendu 
 
 **A faire:**
 - [x] Déploiement
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
 ## Mercredi 17.03.21
@@ -46,7 +65,7 @@ J'ai commencé à réfléchir concrètement quels endpoints sont nécessaires pa
 5. /home ? Avec la sectorisation des frigos, il faudra un endpoint pour exposer ceux qui sont dans un certain rayon
 
 **A faire:**
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 ## Mardi 16.03.21
 
@@ -82,7 +101,7 @@ J'ai ajouté des issues pour les différents bugs à corriger et amélioration �
 
 **A faire:**
 - [x] Formulaire de gestion du frigo - photos
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
 ## Lundi 15.03.21
@@ -105,7 +124,7 @@ Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir
 **A faire:**
 - [x] Formulaire de gestion du frigo - photos
 - [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 ***
 
@@ -128,7 +147,7 @@ Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django c
 **A faire:**
 - [x] Formulaire de gestion du frigo
 - [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
 
 ## Jeudi 11.03.21
