@@ -6,6 +6,7 @@
 Le script d'update de la DB (qui devra être lancé toutes les nuits pour update la DB en fonction du kml) est un peu plus intelligent qu'avant. Il récupère les frigosDB se trouvant à moins de 10m du frigoKML:
 * s'il n'y en a pas, le frigo est créé dans la DB
 * s'il y en a un, les nom et description sont mis à jour
+
 Enfin, toutes les entrées de la table Fridge qui n'ont pas été touchées par le script sont supprimées
 
 ### Déploiement
