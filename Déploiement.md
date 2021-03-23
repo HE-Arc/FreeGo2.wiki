@@ -1,3 +1,5 @@
+Ça serait bien d'en faire un script mais je tâtonne trop pour le moment pour faire quelque chose qui tient la route.
+
 ```cd www/app
 source venv/bin/activate
 git clone https://github.com/HE-Arc/FreeGo2.git
