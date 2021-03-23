@@ -1,5 +1,16 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 23.03.21
+
+### Déploiement - séance avec le superviseur
+Il faut installer postgres sur mon container (pas possible de lancer l'extension postGIS sur le container postgres commun). J'ai fait ça, ça semble marcher, le migrate est passé.
+
+Je peux lancer `python manage.py runserver` et `npm run serve` (ou plutôt `npm run build` puis `npm run serve`), mais après ça je suis perdu sur ce qu'il reste à faire (toujours une 502 sur [https://tb220.srvz-webapp.he-arc.ch/](https://tb220.srvz-webapp.he-arc.ch/)). J'ai donc demandé de l'aide aux superviseur/expert et également à Jordy comme peut-être il a une idée de ce qu'il se passe comme il a également installé postgres/postGIS sur ces containers (si le problème est lié)
+
+### Ajout d'une page avec des notes de déploiement
+C'est pas propre mais c'est les grandes lignes de ce qu'il faut faire (qui devrait marcher) pendant le déploiement.
+
+
 ## Lundi 22.03.21
 
 ### Script d'update de la DB
