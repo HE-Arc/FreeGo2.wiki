@@ -14,9 +14,8 @@ sudo make install
 cd ..
 # Pareil pour proj4, gdal et postgis (prendre les dernières versions)
 
-
 sudo npm install -g @vue/cli
 sudo npm update -g @vue/cli
 
 wget https://pbs.twimg.com/profile_images/1223014569968357376/4XrG_EGN.jpg # logo de l'association
-mv 4XrG_EGN.jpg logo-free-go.jpg```
+mv 4XrG_EGN.jpg logo-free-go.jpg
