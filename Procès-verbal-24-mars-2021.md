@@ -17,23 +17,27 @@ Une version minimale de l'application est fonctionnelle. Elle comporte une carte
 5. **Carte:** Pour le moment la carte vient de *Google Maps API*, il est toutefois possible que l'utilisation de ce service soit facturée, une fois l'application rendue disponible (montant inconnu pour le moment). Il est peut-être souhaitable d'utiliser un service gratuit et open-source comme *Open Street Map* à la place. 
 
 ## Décisions
-Le mockup contient une icône d'enveloppe pour le bouton des notifications. L'application doit contenir une icône de cloche à la place.
+1. Le mockup contient une icône d'enveloppe pour le bouton des notifications. L'application doit contenir une icône de cloche à la place.
 
-L'association ne contrôle pas qui utilise les Free Go, il faut donc rajouter la possibilité de créer un compte directement depuis l'application.
+2. L'association ne contrôle pas qui utilise les Free Go, il faut donc rajouter la possibilité de créer un compte directement depuis l'application.
 
-Deux Free Go distincts ne se trouvent pas à proximité immédiate l'un de l'autre et l'association n'a pas l'intention de changer cela (idée d'avoir un Free Go par village/quartier). Un Free Go créé sur la carte My Maps n'est pas déplacé après sa création. **La clé d'identification pour la mise à jour de la base de donnée est donc la position des Free Go**. Concrètement, cela signifie que les noms et descriptions des Free Go sur My Maps peuvent être modifiés sans autres par le comité. Par contre, si un Free Go est déplacé dans My Maps, ses données (photos, menu, gestionnaires, utilisateurs ayant "favorisé" le Free Go) sont perdues.
+3. Deux Free Go distincts ne se trouvent pas à proximité immédiate l'un de l'autre et l'association n'a pas l'intention de changer cela (idée d'avoir un Free Go par village/quartier). Un Free Go créé sur la carte My Maps n'est pas déplacé après sa création. **La clé d'identification pour la mise à jour de la base de donnée est donc la position des Free Go, avec une marge de 10m**. Concrètement, cela signifie que les noms et descriptions des Free Go sur My Maps peuvent être modifiés sans autres par le comité. Par contre, si un Free Go est déplacé dans My Maps de plus de 10m, ses données (notamment les photos, menus, gestionnaires, et utilisateurs ayant "favorisé" le Free Go) seront supprimées de la base de donnée.
 
-Un Free Go peut avoir plusieurs gestionnaires. Un gestionnaire peut avoir plusieurs Free Go.
+4. Un Free Go peut avoir plusieurs gestionnaires. Un gestionnaire peut avoir plusieurs Free Go.
 
-Il faut faire en sorte que l'association soit gestionnaire de tous les Free Go (compte "admin" / gestionnaire de tous les frigos).
+5. Il faut faire en sorte que l'association soit gestionnaire de tous les Free Go (compte "admin" / gestionnaire de tous les frigos).
 
-L'utilisation d'*Open Street Map* à la place de *Google Maps API* est approuvée (rien ne change avec la gestion des Free Go dans My Maps).
+6. L'ajout de cette relation multiple pose la question qu'il faut ajouter la possibilité de choisir le Free Go à gérer depuis la "page d'options". Il est convenu d'avoir un menu déroulant avec le bouton "Gérer mon Free Go".
 
-La mandante a fait parvenir textes, sponsors et palettes.
+7. L'utilisation d'*Open Street Map* à la place de *Google Maps API* est approuvée (rien ne change pour la gestion des Free Go dans My Maps).
 
-En court de vérification: `Ajout du logo du lieu sur la page de détail du frigo`
+8. La mandante fait parvenir textes, sponsors et palettes à l'étudiant.
+
+9. En cours de vérification: `Ajout du logo du lieu sur la page de détail du frigo`
 
 ## Divers
+Concernant le point n° 6 des décisions, il pourrait être souhaité d'avoir des gestionnaires de secteur (secteurs créés sur My Maps). Ces secteurs pourraient être utilisés pour trier le menu déroulant, les Free Go, gestionnaires, etc. Ces points sortent toutefois du cahier des charges et planning établit en début de projet. S'il reste du temps à l'étudiant à la fin du projet, il analysera la demande dans l'optique d'une reprise du projet.
+
 L'étudiant contacte la mandante durant la semaine du 29 mars pour agender la prochaine séance durant la matinée du 7 avril.
 
-*Procès-verbal établi par M. Laipe le 24 mars 2021*
+*Procès-verbal établi par M. Laipe le 25 mars 2021*
