@@ -1,5 +1,19 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 24.03.21
+
+### Déploiement
+J'ai pris contact avec Jordy Crescoli qui me propose son aide pour le déploiement. J'ai demandé au labinfo de me recréer le container. J'ai un peu graillé dans le container pour voir si j'arrive à relancer uwsgi en m'inspirant de ce que d'autres groupes ont fait ((https://github.com/HE-Arc/Perroquet)[Perroquet] ou (Menu Finder)[https://github.com/HE-Arc/menu-finder/] par exemple) mais sans succès.
+
+### Séance avec la mandante
+Le [PV](PV-24.03.21) est disponible. J'ai toutefois oublié d'éclaircir un point avec la mandante, je le fais par mail et j'enverrai ensuite le PV par mail à tout le monde.
+
+**A faire:**
+- [ ] Refaire le déploiement quand le nouveau container sera dispo
+- [ ] Envoyer le PV une fois finalisé
+- [ ] Suite des notifications
+
+
 ## Mardi 23.03.21
 
 ### Déploiement - séance avec le superviseur
@@ -26,7 +40,7 @@ Erreur avec la DB après l'installation de geos, proj4, gdal, postgis depuis les
 Certainement que quelque chose est mal installé. J'ai demandé de l'aide au mentor/expert.
 
 **A faire:**
-- [ ] Déploiement - DB
+- [x] Déploiement - DB
 
 
 ***
@@ -40,7 +54,7 @@ J'ai ajouté une configuration minimale pour ne pas donner la clé secrète du p
 J'ai clone le projet sur le container et install les packages via pipenv, gdal pose encore problème. Il faut aussi set up la DB.
 
 **A faire:**
-- [ ] Déploiement - DB
+- [x] Déploiement - DB
 - [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 
