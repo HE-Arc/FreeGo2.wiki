@@ -19,7 +19,21 @@ Une version minimale de l'application est fonctionnelle. Elle comporte une carte
 ## Décisions
 Le mockup contient une icône d'enveloppe pour le bouton des notifications. L'application doit contenir une icône de cloche à la place.
 
-## Divers
+L'association ne contrôle pas qui utilise les Free Go, il faut donc rajouter la possibilité de créer un compte directement depuis l'application.
 
+Deux Free Go distincts ne se trouvent pas à proximité immédiate l'un de l'autre et l'association n'a pas l'intention de changer cela (idée d'avoir un Free Go par village/quartier). Un Free Go créé sur la carte My Maps n'est pas déplacé après sa création. **La clé d'identification pour la mise à jour de la base de donnée est donc la position des Free Go**. Concrètement, cela signifie que les noms et descriptions des Free Go sur My Maps peuvent être modifiés sans autres par le comité. Par contre, si un Free Go est déplacé dans My Maps, ses données (photos, menu, gestionnaires, utilisateurs ayant "favorisé" le Free Go) sont perdues.
+
+Un Free Go peut avoir plusieurs gestionnaires. Un gestionnaire peut avoir plusieurs Free Go.
+
+Il faut faire en sorte que l'association soit gestionnaire de tous les Free Go (compte "admin" / gestionnaire de tous les frigos).
+
+L'utilisation d'*Open Street Map* à la place de *Google Maps API* est approuvée (rien ne change avec la gestion des Free Go dans My Maps).
+
+La mandante a fait parvenir textes, sponsors et palettes.
+
+En court de vérification: `Ajout du logo du lieu sur la page de détail du frigo`
+
+## Divers
+L'étudiant contacte la mandante durant la semaine du 29 mars pour agender la prochaine séance durant la matinée du 7 avril.
 
 *Procès-verbal établi par M. Laipe le 24 mars 2021*
