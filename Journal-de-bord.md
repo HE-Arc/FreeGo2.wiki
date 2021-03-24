@@ -3,7 +3,7 @@
 ## Mercredi 24.03.21
 
 ### Déploiement
-J'ai pris contact avec Jordy Crescoli qui me propose son aide pour le déploiement. J'ai demandé au labinfo de me recréer le container. J'ai un peu graillé dans le container pour voir si j'arrive à relancer uwsgi en m'inspirant de ce que d'autres groupes ont fait ([https://github.com/HE-Arc/Perroquet](Perroquet) ou [Menu Finder](https://github.com/HE-Arc/menu-finder/) par exemple) mais sans succès.
+J'ai pris contact avec Jordy Crescoli qui me propose son aide pour le déploiement. J'ai demandé au labinfo de me recréer le container. J'ai un peu graillé dans le container pour voir si j'arrive à relancer uwsgi en m'inspirant de ce que d'autres groupes ont fait ([Perroquet](https://github.com/HE-Arc/Perroquet) ou [Menu Finder](https://github.com/HE-Arc/menu-finder/) par exemple) mais sans succès.
 
 ### Séance avec la mandante
 Le [PV](PV-24.03.21) est disponible. J'ai toutefois oublié d'éclaircir un point avec la mandante, je le fais par mail et j'enverrai ensuite le PV par mail à tout le monde.
