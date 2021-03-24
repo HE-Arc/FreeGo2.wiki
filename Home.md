@@ -4,3 +4,5 @@
 
 [Cahier des charges](cahier-des-charges)
 
+[Notes de déploiement (à refaire)](déploiement)
+
