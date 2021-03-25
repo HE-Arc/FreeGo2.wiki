@@ -1,5 +1,27 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 25.03.21
+
+### [Déploiement](déploiement) config
+On a fait le déploiement sur le container à deux avec Jordy hier soir. Un des problèmes venait effectivement de uwsgi et de l'environnement virtuel python. On l'a contourné en réinstallant uwsgi dans le venv avec `pip install uwsgi`. 
+
+Un autre problème était les permissions sur le fichier de log de uwsgi. Il faut que ça appartienne à poweruser.
+
+Une mauvaise manip nous a fait `rm /tmp/uwsgi.sock` qui voulait pas se regénérer en faisant `sudo sv restart uwsgi`. L'astuce "bête qui marche" était de `touch /tmp/uwsgi.sock` pour créer ce "fichier/socket" avant de restart uwsgi.
+
+De plus, on a pompé la solution de [Perroquet](https://github.com/HE-Arc/Perroquet/wiki/D%C3%A9ploiement#configuration-du-serveur) pour mettre frontend et backend dans le même container.
+
+### Déploiement - correction de bugs
+La page de détail des frigos reçevait une 404 de la part de l'API et le mapState vuex cassait l'affichage.
+
+Pour la 404, c'était un "/" final qui manquait (`host/backend/fridge/x` vs `host/backend/fridge/x/`). En local, l'url sans "/" était redirect sur l'url avec "/". Donc j'avais une 301 puis une 200. Sur le container c'était direct 404.
+
+Pour le mapState de vuex, c'est surtout que je connais pas vuex et que il n'y avait pas lieu d'utiliser mapState. Simplement store les données dans data du component vuejs est suffisant comme j'en ai pas besoin à l'extérieur du component (justement ça qui explosait les données à afficher - le state global était modifié sans que je comprenne ce qu'il se passe).
+
+**A faire:**
+- [ ] Suite des notifications
+
+
 ## Mercredi 24.03.21
 
 ### Déploiement
@@ -9,8 +31,8 @@ J'ai pris contact avec Jordy Crescoli qui me propose son aide pour le déploieme
 Le [PV](PV-24.03.21) est disponible. J'ai toutefois oublié d'éclaircir un point avec la mandante, je le fais par mail et j'enverrai ensuite le PV par mail à tout le monde.
 
 **A faire:**
-- [ ] Refaire le déploiement quand le nouveau container sera dispo
-- [ ] Envoyer le PV une fois finalisé
+- [x] Refaire le déploiement quand le nouveau container sera dispo
+- [x] Envoyer le PV une fois finalisé
 - [ ] Suite des notifications
 
 
