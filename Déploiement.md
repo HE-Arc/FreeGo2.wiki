@@ -18,6 +18,8 @@ cd ..
 sudo npm install -g @vue/cli
 sudo npm update -g @vue/cli
 
+npm run build
+
 wget https://pbs.twimg.com/profile_images/1223014569968357376/4XrG_EGN.jpg # logo de l'association
 mv 4XrG_EGN.jpg logo-free-go.jpg
 ```
@@ -72,6 +74,8 @@ server {
     }
 }
 ```
+
+
 
 **/var/www/uwsgi.ini**
 ```ini
