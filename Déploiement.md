@@ -95,7 +95,7 @@ logfile-chown=poweruser:poweruser
 logfile-chmod=640
 ```
 
-Le fichier de logs de uwsgi doit avoir les permissions pour poweruser sinon ça ne marche pas.
+Le fichier de logs de uwsgi doit avoir les permissions poweruser sinon ça ne marche pas.
 
 ## uWSGI
 On a réinstallé uwsgi dans le venv (`pip install uwsgi`) puis fait un runit pour pouvoir le manager avec `sv`.
