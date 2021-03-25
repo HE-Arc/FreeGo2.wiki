@@ -1,5 +1,161 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 25.03.21
+
+### [Déploiement](déploiement) - config
+On a fait le déploiement sur le container à deux avec Jordy hier soir. Un des problèmes venait effectivement de uwsgi et de l'environnement virtuel python. On l'a contourné en réinstallant uwsgi dans le venv avec `pip install uwsgi`. 
+
+Un autre problème était les permissions sur le fichier de log de uwsgi. Il faut que ça appartienne à poweruser.
+
+Une mauvaise manip nous a fait `rm /tmp/uwsgi.sock` qui voulait pas se regénérer en faisant `sudo sv restart uwsgi`. L'astuce "bête qui marche" était de `touch /tmp/uwsgi.sock` pour créer ce "fichier/socket" avant de restart uwsgi.
+
+De plus, on a pompé la solution de [Perroquet](https://github.com/HE-Arc/Perroquet/wiki/D%C3%A9ploiement#configuration-du-serveur) pour mettre frontend et backend dans le même container.
+
+### Déploiement - correction de bugs
+La page de détail des frigos reçevait une 404 de la part de l'API et le mapState vuex cassait l'affichage.
+
+Pour la 404, c'était un "/" final qui manquait (`host/backend/fridge/x` vs `host/backend/fridge/x/`). En local, l'url sans "/" était redirect sur l'url avec "/". Donc j'avais une 301 puis une 200. Sur le container c'était direct 404.
+
+Pour le mapState de vuex, c'est surtout que je connais pas vuex et que il n'y avait pas lieu d'utiliser mapState. Simplement store les données dans data du component vuejs est suffisant comme j'en ai pas besoin à l'extérieur du component (justement ça qui explosait les données à afficher - le state global était modifié sans que je comprenne ce qu'il se passe).
+
+Également, ne pas oublier de désactiver le cache du navigateur et de spam ctrl-shift-r pour vider le cache.
+
+Du coup ça marche sur le [container](https://tb220.srvz-webapp.he-arc.ch/). De ce que je sais, il reste encore à gérer correctement les variables d'environnement correctement (le .env de django-environ ne marche pas sur le container, et côté vuejs j'ai pas réussi à faire marcher le .env... [issue 27](/HE-Arc/FreeGo2/issues/27)). Mais pour le moment j'ai eu ma dose de problèmes de config.
+
+**A faire:**
+- [ ] Suite des notifications
+
+
+## Mercredi 24.03.21
+
+### Déploiement
+J'ai pris contact avec Jordy Crescoli qui me propose son aide pour le déploiement. J'ai demandé au labinfo de me recréer le container. J'ai un peu graillé dans le container pour voir si j'arrive à relancer uwsgi en m'inspirant de ce que d'autres groupes ont fait ([Perroquet](https://github.com/HE-Arc/Perroquet) ou [Menu Finder](https://github.com/HE-Arc/menu-finder/) par exemple) mais sans succès.
+
+### Séance avec la mandante
+Le [PV](PV-24.03.21) est disponible. J'ai toutefois oublié d'éclaircir un point avec la mandante, je le fais par mail et j'enverrai ensuite le PV par mail à tout le monde.
+
+**A faire:**
+- [x] Refaire le déploiement quand le nouveau container sera dispo
+- [x] Envoyer le PV une fois finalisé
+- [ ] Suite des notifications
+
+
+## Mardi 23.03.21
+
+### Déploiement - séance avec le superviseur
+Il faut installer postgres sur mon container (pas possible de lancer l'extension postGIS sur le container postgres commun). J'ai fait ça, ça semble marcher, le migrate est passé.
+
+Je peux lancer `python manage.py runserver` et `npm run serve` (ou plutôt `npm run build` puis `npm run serve`), mais après ça je suis perdu sur ce qu'il reste à faire (toujours une 502 sur [https://tb220.srvz-webapp.he-arc.ch/](https://tb220.srvz-webapp.he-arc.ch/)). J'ai donc demandé de l'aide aux superviseur/expert et également à Jordy comme peut-être il a une idée de ce qu'il se passe comme il a également installé postgres/postGIS sur ces containers (si le problème est lié).
+
+### Ajout d'une page avec des notes de déploiement
+C'est pas propre mais c'est les grandes lignes de ce qu'il faut faire (qui devrait marcher) pendant le déploiement.
+
+
+## Lundi 22.03.21
+
+### Script d'update de la DB
+Le script d'update de la DB (qui devra être lancé toutes les nuits pour update la DB en fonction du kml) est un peu plus intelligent qu'avant. Il récupère les frigosDB se trouvant à moins de 10m du frigoKML:
+* s'il n'y en a pas, le frigo est créé dans la DB
+* s'il y en a un, les nom et description sont mis à jour
+
+Enfin, toutes les entrées de la table Fridge qui n'ont pas été touchées par le script sont supprimées
+
+### Déploiement
+Erreur avec la DB après l'installation de geos, proj4, gdal, postgis depuis les sources: `django.db.utils.OperationalError: could not open extension control file "/usr/local/share/postgresql/extension/postgis.control": No such file or directory.`
+
+Certainement que quelque chose est mal installé. J'ai demandé de l'aide au mentor/expert.
+
+**A faire:**
+- [x] Déploiement - DB
+
+
+***
+
+## Vendredi 19.03.21
+
+### Config Django
+J'ai ajouté une configuration minimale pour ne pas donner la clé secrète du projet en utilisan [django-environ](https://django-environ.readthedocs.io/en/latest/). J'ai également lu quelques [articles](https://djangostars.com/blog/configuring-django-settings-best-practices/) sur le sujet comme c'est un sujet important auxquel je ne me suis pas encore spécialement intéressé.
+
+### Début de déploiement
+J'ai clone le projet sur le container et install les packages via pipenv, gdal pose encore problème. Il faut aussi set up la DB.
+
+**A faire:**
+- [x] Déploiement - DB
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+
+## Jeudi 18.03.21
+
+### Frontend
+Problème du treeview résolu, il faut que les keys du json/dict soient *items* à la racine puis *name* et *children* dans les noeuds en dessous.
+
+Ajout de champs dynamiques au formulaire de gestion du frigo pour ajouter les menus et allergènes.
+
+### Backend
+Ajout d'une table Favorite et exposition via l'API. Je me suis également rendu compte qu'il faudrait ajouter un champ "manager" pour les frigo, parce que la vue ManageFridge (formulaire du gestionnaire) aurait besoin d'être pré-remplie avec les données déjà présentes sur la DB.
+
+**A faire:**
+- [x] Déploiement
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+
+## Mercredi 17.03.21
+
+### Frontend
+Révision de la structure DOM de la partie vuetify pour corriger les problèmes de components qui se retrouvaient derrière l'app-bar ou la navbar. Le frontend utilise maintenant correctement v-container/row/col pour afficher les components.
+
+Ajout d'un file input pour les photos dans le formulaire du gestionnaire, il y a également une preview de l'image mais pour le moment une seule photos est visible en preview (même si le champs accepte plusieures photos).
+
+J'ai essayé pour le moment sans succès d'utiliser des treeviews vuetify pour afficher les menus. Je suspecte que le problème vient de la façon dont les json sont stockés sur la DB.
+
+### API REST
+J'ai commencé à réfléchir concrètement quels endpoints sont nécessaires par rapport aux pages affichées par le frontend.
+1. /fridge/x et /manage doivent taper dans un endpoint qui expose toutes les informations du frigo x ou géré par l'utilisateur
+2. /favorites doit exposer name et éventuellement une des deux descriptions de tous les frigos "favoris"
+3. /images/x certainement nécessaire mais à voir comment ça se passe avec base 64
+4. /notifications ? Je pense qu'il y aura une table "favorites" dans la DB avec id d'un utilisateur et id d'un frigo, puis une autre table "notifications" avec id d'un favoris (couple user-fridge) et la notif. Chaque notification sera dans cette table
+5. /home ? Avec la sectorisation des frigos, il faudra un endpoint pour exposer ceux qui sont dans un certain rayon
+
+**A faire:**
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+## Mardi 16.03.21
+
+### Séance avec le superviseur
+Ce qui a été fait lors de la dernière semaine:
+- Vuetify
+- Images exposées par l'API
+- Utilisation de Google Maps API pour la carte
+- DB postgis avec coordonnées géographiques
+- Ecriture d'un script python pour récupèrer le .kml de My Maps et peupler la DB
+-> Première milestone (MVP) atteinte
+
+Ce qui a été discuté:
+- Utiliser Open Street Map à la place de Google Maps API
+- Pour identifier les frigos lors de l'update des données de la DB avec le .kml, il ne faut pas faire une égalité stricte mais un seuil
+- Eclaircir avec la mandante comment se passent les changements de frigos lorsqu'elle modifie la My Maps
+- Est-ce que deux frigos peuvent être très proches ? A voir avec la mandante
+
+La suite du projet:
+- Déploiement (script à la main ?, Github actions ?, Capistrano ?)
+- Vuetify (correction des bugs, utilisation des v-container, treeview pour le json...)
+- Système de notifications
+- Documentation de l'API avec Swagger, APIary (tâche à décomposer: comment faire mieux qu'avant ?)
+
+### Google Maps API
+J'ai continué à chercher des infos pour me faire une idée du nombre de chargements de cartes et de quelles cartes seraient utilisées dans notre cas mais je n'arrive pas vraiment à comprendre et me faire une idée. Je pense plutôt passer à Open Street Map.
+
+### Planification de la prochaine séance avec la mandante
+L'[ordre du jour du jour](ordre-du-jour-24-mars-2021) a été envoyé à la mandante. La séance est proposée pour le mercredi 24 mars.
+
+### Ajout d'issues
+J'ai ajouté des issues pour les différents bugs à corriger et amélioration à faire après avoir atteint ce MVP.
+
+**A faire:**
+- [x] Formulaire de gestion du frigo - photos
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
+
+
 ## Lundi 15.03.21
 
 ### Mise à jour de la DB selon fichier kml
@@ -10,18 +166,17 @@ Les données du kml pour chaque frigo sont: nom, description, coordonnées. La d
 Ce que je pense faire: Utiliser les coordonnées comme identifiant pour modifier nom et description des frigos qui matchent. Ajouter les frigos du KML n'existant pas dans la DB. Supprimer les frigos de la DB qui ne sont pas présents dans le kml. **Inconvénients:** Un frigo qui se déplace est "perdu" (il faudra lui remettre un gestionnaire, et le gestionnaire devra re-remplir sa description, le contenu et les photos), il ne peut pas y avoir deux frigos au mêmes coordonnées (précision dépend du geohash, le cas échéant).
 
 ### Frontend: formulaire du gestionnaire
+On a un formulaire avec les champs des menus et de description (text areas). Il reste à faire le champs pour les photos.
 
 ### Frontend: vue du frigo
 Le carousel permet de swipe d'une image à l'autre. Il restera encore à pouvoir cliquer dessus pour l'avoir en plein écran et revoir les v-container/row/col pour avoir un affichage propre.
 
 [[/images/fridgeVueCarousel.png|alt=FridgeVueCarousel]]
 
-### Ordre du jour pour la prochaine séance avec la mandante
-
 **A faire:**
-- [ ] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+- [x] Formulaire de gestion du frigo - photos
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos et uniquement modifier ce qu'il faut dans la DB
 
 ***
 
@@ -42,9 +197,9 @@ L'idée est d'executer ce script avec cron (toutes les nuits me semble un bon co
 Fast forward 3h plus tard, je comprends qu'il faut créer une [commande django custom](https://docs.djangoproject.com/en/dev/howto/custom-management-commands/) pour pouvoir utiliser l'ORM depuis ce script dont je souhaite faire une cron task. Autrement le script me dit que les settings django ne sont pas configurés.
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
-- [ ] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
+- [x] Formulaire de gestion du frigo
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Modifier le script de la commande custom pour vérifier la présence de frigos, uniquement modifier ce qu'il faut dans la DB
 
 
 ## Jeudi 11.03.21
@@ -75,8 +230,8 @@ Pour finir, j'ai commencé à essayer d'importer un kml avec vue2-google-maps. �
 Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à coder et que je pars de zéro je ne vois pour le moment pas d'intèrêt à créer d'autres branches. Cela changera quand j'aurai une MVP où je créerai des branches dépendant l'issue sur laquelle je travaille pour le moment, ou lorsque je commencerai l'intégration continue, dépendant ce qui arrivera en premier. J'ai également pu me connecter au container mis à disposition par le labinfo mais je n'y ai pas encore plus touché que ça.
 
 **A faire:**
-- [ ] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Formulaire de gestion du frigo
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 - [x] Import du .kml sur la DB
 
 
@@ -85,7 +240,7 @@ Jusqu'ici je n'ai travaillé que sur la branche main. Comme je suis seul à code
 ### Séparation frontend/backend
 J'ai trouvé un moyen d'afficher les images de la DB en passant par l'API qui fournit l'url de l'image. Il y aura certainement des choses à revoir mais ça me va pour une MVP
 
-### Vutify
+### Vuetify
 J'ai pris en main le framework et ai pu faire une grande partie des components de l'interface pour avoir une utilisation et navigation agréable. 
 
 ### Repo github
@@ -93,8 +248,8 @@ J'ai ajouté des issues concernant les points discutés hier lors de la séance.
 
 **A faire:**
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
-- [ ] Préparer l'ordre du jour pour la prochaine séance avec la mandante
+- [x] Formulaire de gestion du frigo
+- [x] Préparer l'ordre du jour pour la prochaine séance avec la mandante
 
 
 ## Mardi 09.03.21
@@ -115,7 +270,7 @@ J'ai un peu avancé sur la gestion des images dans la DB mais je n'ai pas encore
 **A faire:**
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 
@@ -167,7 +322,7 @@ Le backend fournit les données des frigos "nom, descriptions My Maps, descripti
 - [x] Séance hebdomadaire: Discussion: quel framework CSS serait le plus adapté ?
 - [x] Affichage des images des frigos
 - [x] Formulaire de contact
-- [ ] Formulaire de gestion du frigo
+- [x] Formulaire de gestion du frigo
 - [x] Faire le CSS
 
 ***
