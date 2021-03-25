@@ -2,7 +2,7 @@
 
 ## Jeudi 25.03.21
 
-### [Déploiement](déploiement) config
+### [Déploiement](déploiement) - config
 On a fait le déploiement sur le container à deux avec Jordy hier soir. Un des problèmes venait effectivement de uwsgi et de l'environnement virtuel python. On l'a contourné en réinstallant uwsgi dans le venv avec `pip install uwsgi`. 
 
 Un autre problème était les permissions sur le fichier de log de uwsgi. Il faut que ça appartienne à poweruser.
@@ -17,6 +17,10 @@ La page de détail des frigos reçevait une 404 de la part de l'API et le mapSta
 Pour la 404, c'était un "/" final qui manquait (`host/backend/fridge/x` vs `host/backend/fridge/x/`). En local, l'url sans "/" était redirect sur l'url avec "/". Donc j'avais une 301 puis une 200. Sur le container c'était direct 404.
 
 Pour le mapState de vuex, c'est surtout que je connais pas vuex et que il n'y avait pas lieu d'utiliser mapState. Simplement store les données dans data du component vuejs est suffisant comme j'en ai pas besoin à l'extérieur du component (justement ça qui explosait les données à afficher - le state global était modifié sans que je comprenne ce qu'il se passe).
+
+Également, ne pas oublier de désactiver le cache du navigateur et de spam ctrl-shift-r pour vider le cache.
+
+Du coup ça marche sur le [container](https://tb220.srvz-webapp.he-arc.ch/). De ce que je sais, il reste encore à gérer correctement les variables d'environnement correctement (le .env de django-environ ne marche pas sur le container, et côté vuejs j'ai pas réussi à faire marcher le .env... [issue 27](/HE-Arc/FreeGo2/issues/27)). Mais pour le moment j'ai eu ma dose de problèmes de config.
 
 **A faire:**
 - [ ] Suite des notifications
