@@ -22,6 +22,8 @@ npm run build
 
 wget https://pbs.twimg.com/profile_images/1223014569968357376/4XrG_EGN.jpg # logo de l'association
 mv 4XrG_EGN.jpg logo-free-go.jpg
+
+python manage.py crontab add
 ```
 
 ## Fichiers de config
