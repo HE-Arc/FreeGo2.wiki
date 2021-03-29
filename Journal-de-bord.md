@@ -12,6 +12,11 @@ Au final j'ai simplement un POST ou un DELETE qui est appelé lorsqu'on clique s
 - [ ] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place
 - [ ] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
 
+### Formulaires
+J'essaie d'améliorer le formulaire de gestion du frigo en pré-remplissant les champs. C'est bon pour la description mais j'ai de la peine à unpack les menu (du JSON). Je n'ai pas encore essayé les photos.
+
+Je pense reprendre demain en commençant plutôt par du backend et gérer un PUT avec ce formulaire.
+
 
 ***
 
