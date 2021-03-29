@@ -79,7 +79,7 @@ server {
 
 
 
-**/var/www/uwsgi.ini**
+**/var/www/config/uwsgi.ini**
 ```ini
 [uwsgi]
 ; Socket must be writable by nginx.
