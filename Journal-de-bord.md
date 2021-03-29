@@ -2,7 +2,15 @@
 
 ## Lundi 29.03.21
 
+### Favoris
+J'ai mis un peu de temps à comprendre comment faire ça de la manière la plus "élégante" possible.
 
+Au final j'ai simplement un POST ou un DELETE qui est appelé lorsqu'on clique sur le bouton "favori". Lorsqu'on created() la page (cf [cycle de vie VueJS](https://v3.vuejs.org/guide/instance.html#lifecycle-diagram)), il y a un GET sur la table des Favorites avec les paramètres "user" eet "fridge" afin de vérifier si la table contient déjà cette entrée. Si oui, l'icône du bouton "favori" est "allumée" et le clic provoque l'envoi du DELELTE. Si non, "éteint" et envoi le POST.
+
+**Trucs certainement à améliorer:**
+- [ ] Si c'est possible, garantir au niveau de Djang que deux lignes identiques (couple user/fridge) ne peuvent pas se trouver dans la table Favorites
+- [ ] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place
+- [ ] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
 
 
 ***
@@ -17,7 +25,7 @@ Fait en sorte que le backend réponde à une requête avec des paramètres user 
 Ceci pour pouvoir changer le skin du bouton favori. Mais je me dis que j'ai mal pensé mon truc parce qu'il y a qq frames où le skin n'est pas forcément le bon (le temps que la promesse axios soit remplie). J'ai ajouté une issue au projet pour corriger ça.
 
 **A faire:**
-- [ ] Finir la requête PUT quand on clique sur le bouton favori
+- [x] Finir la requête PUT quand on clique sur le bouton favori
 
 
 ## Jeudi 25.03.21
@@ -43,7 +51,7 @@ Pour le mapState de vuex, c'est surtout que je connais pas vuex et que il n'y av
 Du coup ça marche sur le [container](https://tb220.srvz-webapp.he-arc.ch/). De ce que je sais, il reste encore à gérer correctement les variables d'environnement correctement (le .env de django-environ ne marche pas sur le container, et côté vuejs j'ai pas réussi à faire marcher le .env... [issue 27](/HE-Arc/FreeGo2/issues/27)). Mais pour le moment j'ai eu ma dose de problèmes de config.
 
 **A faire:**
-- [ ] Favoris
+- [x] Favoris
 
 
 ## Mercredi 24.03.21
@@ -57,7 +65,7 @@ Le [PV](PV-24.03.21) est disponible. J'ai toutefois oublié d'éclaircir un poin
 **A faire:**
 - [x] Refaire le déploiement quand le nouveau container sera dispo
 - [x] Envoyer le PV une fois finalisé
-- [ ] Favoris
+- [x] Favoris
 
 
 ## Mardi 23.03.21
