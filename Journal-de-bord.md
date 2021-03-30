@@ -16,9 +16,16 @@ Le formulaire est entièrement pré-rempli avec les anciennes données.
 
 Le PATCH des frigos depuis le formulaire du gestionnaire est fait pour les menus/allergènes et la description.
 
+### Séance avec le superviseur
+Discussions autours des codes de réponse REST, de ce JSON vueJS étrange et l'unicité d'une clé secondaire dans la DB.
+
+La séance de la semaine prochaine (6 avril) est déplacée à 11h.
+
 **A faire:**
 - [ ] Ajouter les photos dans le patch
-- [ ] Et après on est enfin bon pour s'attaquer aux notifs !
+- [ ] Et après on est enfin bons pour s'attaquer aux notifs !
+- [ ] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
+- [ ] Demander à Jordy si Alter&Go fait de l'hébérgement
 
 
 ## Lundi 29.03.21
