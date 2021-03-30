@@ -1,5 +1,15 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 30.03.21
+
+### Favoris
+Concernant le GET retournant un queryset vide pour signaler l'absence du favori user/fridge et le code de retour REST, je pense que 404 n'est pas bon dans le sens où la requête n'est pas un _échec_. L'objet "favori" étant conceptuellement une valeur booléenne, il est quelque part défini par son absence (ou sa présence). C'est donc un _succès_ (2xx).
+
+Le choix reste donc entre 200_OK et 204_NO_CONTENT. Je penche plutôt vers 200 avec un queryset vide (donc la réponse en elle-même n'est pas vide... eh) car 204, conceptuellement n'a pas de contenu tout court et sert plutôt à notifier le succès d'une requête qui n'a pas de réponse (un DELETE, typiquement)
+
+Sources: [requête sans paramètres](https://stackoverflow.com/questions/13366730/proper-rest-response-for-empty-table), [requête pour un id précis](https://stackoverflow.com/questions/11746894/what-is-the-proper-rest-response-code-for-a-valid-request-but-an-empty-data)
+
+
 ## Lundi 29.03.21
 
 ### Favoris
