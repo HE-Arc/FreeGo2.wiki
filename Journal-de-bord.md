@@ -10,7 +10,7 @@ Le choix reste donc entre 200_OK et 204_NO_CONTENT. Je penche plutôt vers 200 a
 Sources: [requête sans paramètres](https://stackoverflow.com/questions/13366730/proper-rest-response-for-empty-table), [requête pour un id précis](https://stackoverflow.com/questions/11746894/what-is-the-proper-rest-response-code-for-a-valid-request-but-an-empty-data)
 
 ### Formulaires
-Pour le pré-remplissage du formulaire avec les données JSON qui posaient problème (ajout de réactive getters/setters dans la structure du JSON), j'ai l'impression que le problème venait du fait que j'utilise l'objet JSON comme v-model dans le template VueJS. J'ai contourné le problème en lisant le json et extrayant les données intéressantes dans des tableaux avant de passer ces derniers au template.
+Pour le pré-remplissage du formulaire avec les données JSON qui posaient problème (ajout de reactive getters/setters dans la structure du JSON), j'ai l'impression que le problème venait du fait que j'utilise l'objet JSON comme v-model dans le template VueJS. J'ai contourné le problème en lisant le json et extrayant les données intéressantes dans des tableaux avant de passer ces derniers au template.
 
 
 ## Lundi 29.03.21
