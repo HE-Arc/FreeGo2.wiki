@@ -12,6 +12,14 @@ Sources: [requête sans paramètres](https://stackoverflow.com/questions/1336673
 ### Formulaires
 Pour le pré-remplissage du formulaire avec les données JSON qui posaient problème (ajout de reactive getters/setters dans la structure du JSON), j'ai l'impression que le problème venait du fait que j'utilise l'objet JSON comme v-model dans le template VueJS. J'ai contourné le problème en lisant le json et extrayant les données intéressantes dans des tableaux avant de passer ces derniers au template.
 
+Le formulaire est entièrement pré-rempli avec les anciennes données.
+
+Le PATCH des frigos depuis le formulaire du gestionnaire est fait pour les menus/allergènes et la description.
+
+**A faire:**
+- [ ] Ajouter les photos dans le patch
+- [ ] Et après on est enfin bon pour s'attaquer aux notifs !
+
 
 ## Lundi 29.03.21
 
