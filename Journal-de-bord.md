@@ -1,5 +1,26 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 31.03.21
+
+### Formulaire
+J'ai un problème avec le POST des photos. `CSRF token not set` alors qu'il est dans le header de la requête.
+
+### Notifications
+C'est fait avec une table qui ressemble très fort à celle des managers et celle des favoris.
+
+La page des notification affiche des cartes avec le nom du frigo, la description du manager et un bouton pour supprimer la notif.
+
+Je pourrais encore améliorer ça avec l'image du lieu (à discuter avec la mandante si j'ai bien compris cette demande), afficher les informations concrètes qui ont changé, éviter d'avoir 30 notifs pour le même frigo si le gestionnaire se trompe 30 fois dans l'update de son frigo...
+
+Mais ça me parait pas mal pour un premier jet.
+
+**A faire:**
+- [ ] Changer le skin du bouton des notifications lorsqu'on en a
+- [ ] Ajouter les photos dans le patch
+- [ ] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
+
 ## Mardi 30.03.21
 
 ### Favoris
@@ -23,9 +44,9 @@ La séance de la semaine prochaine (6 avril) est déplacée à 11h.
 
 **A faire:**
 - [ ] Ajouter les photos dans le patch
-- [ ] Et après on est enfin bons pour s'attaquer aux notifs !
+- [x] Et après on est enfin bons pour s'attaquer aux notifs !
 - [ ] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
-- [ ] Demander à Jordy si Alter&Go fait de l'hébérgement
+- [x] Demander à Jordy si Alter&Go fait de l'hébérgement
 
 
 ## Lundi 29.03.21
@@ -38,7 +59,7 @@ Au final j'ai simplement un POST ou un DELETE qui est appelé lorsqu'on clique s
 **Trucs certainement à améliorer:**
 - [ ] Si c'est possible, garantir au niveau de Djang que deux lignes identiques (couple user/fridge) ne peuvent pas se trouver dans la table Favorites
 - [ ] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place
-- [ ] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
+- [x] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
 
 ### Déploiement 
 J'ai pull les changements de la matinée sur le container. Du coup maintenant on peut mettre et enlever des frigos des favoris.
