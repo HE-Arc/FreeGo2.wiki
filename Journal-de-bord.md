@@ -1,5 +1,29 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 1.04.21
+
+### Notifications
+Le nombre de notifications s'affiche à côté de la cloche. Je ne gère pas encore la mise-à-jour de ce nombre dans le cas où une notification arrive pendant que l'utilisateur est connecté ([issue 30](/HE-Arc/FreeGo2/issues/30)).
+
+### Documentation
+J'ai une page de doc Swagger et une Redoc pour la documentation de l'API
+
+### Milestone du 1er avril
+Je pense que le minimum syndical est atteint au niveau des features, il faudrait faire des tests par contre...
+Il y a aussi des features lacunaires (par exemple les photos qui ne peuvent pas être uploadées pour le moment) mais la base me parrait bonne.
+
+### Hébergement chez Alter&Go
+Jordy me dit qu'ils sous-traitent l’hébergement chez Infomaniak ou SwissCenter et qu'ils n'ont pas d'expérience avec la gestion d'app Django (ils bossent surtout avec des backends PHP, parfois Node.js) et qu'ils ne seront par conséquent pas les mieux placés pour gérer l'application une fois déployée.
+
+### Secondary Key pour la table des favoris ?
+L'idée était de garantir au niveau de la DB (SQL) que chaque couple fridge/user soit unique.
+
+Après quelques (recherches)[https://stackoverflow.com/questions/20668291/foreign-keys-vs-secondary-keys/20669172], je me dis que c'est pas tout à fait ce à quoi je pensais et que je m'éparpille peut-être un peu...
+
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
+
 ## Mercredi 31.03.21
 
 ### Formulaire
@@ -15,9 +39,7 @@ Je pourrais encore améliorer ça avec l'image du lieu (à discuter avec la mand
 Mais ça me parait pas mal pour un premier jet.
 
 **A faire:**
-- [ ] Changer le skin du bouton des notifications lorsqu'on en a
-- [ ] Ajouter les photos dans le patch
-- [ ] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
+- [x] Changer le skin du bouton des notifications lorsqu'on en a
 - [ ] Investiguer le problème CSRF pour le POST de photos
 
 
@@ -43,9 +65,9 @@ Discussions autours des codes de réponse REST, de ce JSON vueJS étrange et l'u
 La séance de la semaine prochaine (6 avril) est déplacée à 11h.
 
 **A faire:**
-- [ ] Ajouter les photos dans le patch
+- [x] Ajouter les photos dans le PATCH
 - [x] Et après on est enfin bons pour s'attaquer aux notifs !
-- [ ] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
+- [x] Vérifier pour faire une secondary key unique pour la DB (table _Favorite_)
 - [x] Demander à Jordy si Alter&Go fait de l'hébérgement
 
 
@@ -58,7 +80,7 @@ Au final j'ai simplement un POST ou un DELETE qui est appelé lorsqu'on clique s
 
 **Trucs certainement à améliorer:**
 - [ ] Si c'est possible, garantir au niveau de Djang que deux lignes identiques (couple user/fridge) ne peuvent pas se trouver dans la table Favorites
-- [ ] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place
+- [x] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place _Edit (01.04.21): Je pense que c'est mieux de le laisser comme ça niveau API et laisser le frontend s'occuper de gérer le queryset lui-même_
 - [x] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
 
 ### Déploiement 
