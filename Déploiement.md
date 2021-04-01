@@ -66,7 +66,6 @@ server {
     }
 
     location /backend/ {
-        rewrite ^/backend(/.*)$ $1 break;
         try_files $uri @wsgi;
     }
 
