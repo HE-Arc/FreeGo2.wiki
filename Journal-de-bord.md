@@ -5,8 +5,8 @@
 ### Notifications
 Le nombre de notifications s'affiche à côté de la cloche. Je ne gère pas encore la mise-à-jour de ce nombre dans le cas où une notification arrive pendant que l'utilisateur est connecté ([issue 30](/HE-Arc/FreeGo2/issues/30)).
 
-### Documentation
-J'ai une page de doc Swagger et une Redoc pour la documentation de l'API
+### Documentation API
+J'ai une page de doc Swagger (derf_yasg)[https://drf-yasg.readthedocs.io/en/stable/readme.html] et une Redoc pour la documentation de l'API
 
 ### Milestone du 1er avril
 Je pense que le minimum syndical est atteint au niveau des features, il faudrait faire des tests par contre...
