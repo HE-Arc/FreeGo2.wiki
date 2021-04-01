@@ -79,7 +79,7 @@ J'ai mis un peu de temps à comprendre comment faire ça de la manière la plus 
 Au final j'ai simplement un POST ou un DELETE qui est appelé lorsqu'on clique sur le bouton "favori". Lorsqu'on created() la page (cf [cycle de vie VueJS](https://v3.vuejs.org/guide/instance.html#lifecycle-diagram)), il y a un GET sur la table des Favorites avec les paramètres "user" eet "fridge" afin de vérifier si la table contient déjà cette entrée. Si oui, l'icône du bouton "favori" est "allumée" et le clic provoque l'envoi du DELELTE. Si non, "éteint" et envoi le POST.
 
 **Trucs certainement à améliorer:**
-- [ ] Si c'est possible, garantir au niveau de Djang que deux lignes identiques (couple user/fridge) ne peuvent pas se trouver dans la table Favorites
+- [x] Si c'est possible, garantir au niveau de Djang que deux lignes identiques (couple user/fridge) ne peuvent pas se trouver dans la table Favorites
 - [x] Le GET retourne un queryset (tout ce qui match le couple user/fridge). Retourner un seul objet Favorite directement à la place _Edit (01.04.21): Je pense que c'est mieux de le laisser comme ça niveau API et laisser le frontend s'occuper de gérer le queryset lui-même_
 - [x] Le GET retourne un queryset vide s'il n'y a pas de Favorite correspondant au couple user/fridge. Peut-être renvoyer une 404 serait plus sage ?
 
