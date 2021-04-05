@@ -1,6 +1,27 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
-## Jeudi 1.04.21
+## Lundi 05.04.21
+
+### Apparence de l'application
+J'ai customisé le [thème Vuetify](https://vuetifyjs.com/en/features/theme/) avec la palette fournie par la mandante, changé le texte d'accueil et ajouté un component pour les sponsors.
+
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
+
+***
+
+
+## Vendredi 02.04.21
+
+### Prochaine séance
+J'ai envoyé un mail à la mandante pour agender la séance du 7 avril à 11h.
+
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
+
+## Jeudi 01.04.21
 
 ### Notifications
 Le nombre de notifications s'affiche à côté de la cloche. Je ne gère pas encore la mise-à-jour de ce nombre dans le cas où une notification arrive pendant que l'utilisateur est connecté ([issue 30](/HE-Arc/FreeGo2/issues/30)).
