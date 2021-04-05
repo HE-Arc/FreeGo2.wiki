@@ -5,8 +5,16 @@
 ### Apparence de l'application
 J'ai customisé le [thème Vuetify](https://vuetifyjs.com/en/features/theme/) avec la palette fournie par la mandante, changé le texte d'accueil et ajouté un component pour les sponsors.
 
+### Frontend - Open Street Map / Leaflet
+Après avoir essayé Leaflet et leaflet-omnivore et m'être rendu compte que les icônes dans le fichier kml ne voulaient pas s'afficher, je suis passé sur vue2-leaflet. 
+
+vue2-leaflet par contre n'aime pas le kml donc j'ai ajouté un fichier geojson généré à partir du kml au backend, en utilisant kml2geojson (utilitaire python).
+
+Ça ne marche pas encore, quand je get l'API pour avoir le fichier geojson, vue2-leaflet pense que je lui passe un string. Ça devrait pas prendre trop long à résoudre mais je regarderai ça demain.
+
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
+- [ ] Apprendre à vue2-leaflet qu'il faut ouvrir l'url du geojson pour avoir le geojson
 
 
 ***
