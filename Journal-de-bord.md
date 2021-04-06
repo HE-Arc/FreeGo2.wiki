@@ -1,5 +1,71 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 06.04.21
+
+### Leaflet et geojson
+J'essaie de trouver ce qui va pas avec le geojson.
+
+Ça ça marche (sauf les markers), c'est ce qui est utilisé dans la [doc de vue2-leaflet](https://vue2-leaflet.netlify.app/components/LGeoJson.html#demo).
+```javascript
+const response = await fetch('http://127.0.0.1:8000/backend/media/kml/2021/04/06/myMaps.geojson')
+this.geojson = await response.json()
+```
+
+En appelant l'endpoint pour avoir le fichier à jour de l'API...
+```javascript
+const response = await fetch('http://127.0.0.1:8000/backend/kmlfile/');
+console.log(response)
+```
+... ça donne une réponse un peu inattendue
+```
+Response
+  body: ReadableStream { locked: true }
+  bodyUsed: true
+  headers: Headers {  }
+  ok: true
+  redirected: false
+  status: 200
+  statusText: "OK"
+  type: "cors"
+  url: "http://127.0.0.1:8000/backend/kmlfile/"
+  <prototype>: ResponsePrototype { clone: clone(), arrayBuffer: arrayBuffer(), blob: blob(), … }
+```
+
+En essayant avec axios (au lieu de fetch), en allant chercher directement le geojson, cela fonctionne (sauf les markers):
+```javascript
+getAPI.get('/media/kml/2021/04/06/myMaps.geojson')
+.then(response => {
+    this.geojson = response.data
+})
+.catch(err => {
+    console.log(err)
+})
+```
+
+Et en passant par l'endpoint...
+```javascript
+getAPI.get('/kmlfile/')
+.then(response => {
+    console.log(response.data[0].geojson_file)
+    this.geojson = JSON.parse(response.data[0].geojson_file)
+})
+.catch(err => {
+    console.log(err)
+})
+```
+...le console.log(...) retournant le lien pour `http://127.0.0.1:8000/backend/media/kml/2021/04/06/myMaps_lJ0RAEs.geojson`. J'ai essayé de mettre ça dans un `JSON.parse(...)` mais ça retourne une `SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data`
+
+Je vais encore voir demain si c'est pas quelque chose côté DRF qu'il faut changer pour servir le fichier correctement et si ça ne donne rien je demanderai de l'aide et passerai sur la question des markers cassés en attendant.
+
+Une chose qui me fait penser que le backend ne fait pas le travail comme il faudrait est que, selon l'exemple de vue2-leaflet, https://rawgit.com/gregoiredavid/france-geojson/master/regions/pays-de-la-loire/communes-pays-de-la-loire.geojson sert les données "brutes". Là où mon backend sert un fichier (wizard pour télécharger myMaps.geojson).
+
+Toutefois, c'est le même wizard lorsque je vais chercher le fichier avec http://127.0.0.1:8000/backend/media/kml/2021/04/06/myMaps.geojson...
+
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+- [ ] Vérifier que le backend sert correctement le fichier geojson
+- [ ] Afficher les markers du geojson
+
 ## Lundi 05.04.21
 
 ### Apparence de l'application
@@ -14,7 +80,7 @@ vue2-leaflet par contre n'aime pas le kml donc j'ai ajouté un fichier geojson g
 
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
-- [ ] Apprendre à vue2-leaflet qu'il faut ouvrir l'url du geojson pour avoir le geojson
+- [x] Apprendre à vue2-leaflet qu'il faut ouvrir l'url du geojson pour avoir le geojson
 
 
 ***
