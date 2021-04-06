@@ -47,7 +47,7 @@ Jordy me dit qu'ils sous-traitent l’hébergement chez Infomaniak ou SwissCente
 ### Secondary Key pour la table des favoris ?
 L'idée était de garantir au niveau de la DB (SQL) que chaque couple fridge/user soit unique.
 
-Après quelques (recherches)[https://stackoverflow.com/questions/20668291/foreign-keys-vs-secondary-keys/20669172], je me dis que c'est pas tout à fait ce à quoi je pensais et que je m'éparpille peut-être un peu...
+Après quelques [recherches](https://stackoverflow.com/questions/20668291/foreign-keys-vs-secondary-keys/20669172), je me dis que c'est pas tout à fait ce à quoi je pensais et que je m'éparpille peut-être un peu...
 
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
