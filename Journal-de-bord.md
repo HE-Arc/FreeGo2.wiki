@@ -27,6 +27,9 @@ Le problème vient de l'icône qui est encodée `data:image/png;base64,iVBORw0K[
 
 Un commentaire de cette [issue leaflet](https://github.com/Leaflet/Leaflet/issues/4968#issuecomment-483044484) propose ça comme solution avec vue2-leaflet et ça marche.
 
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
 
 ## Mardi 06.04.21
 
