@@ -1,5 +1,28 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 07.04.21
+
+### Backend sert correctement le fichier geojson
+J'ai overwrite la méthode get pour le geojson dans le serializer DRF. L'idée vient [d'ici](https://stackoverflow.com/questions/42874638/django-rest-framework-how-to-download-image-with-this-image-send-directly-in-t) et pourra aussi être utilisée pour les images comme c'est ça base64 dont Maël avait parlé au début du projet !
+
+```python
+class KmlFileSerializer(serializers.ModelSerializer):
+    create_time = serializers.DateTimeField(read_only=True, format='%Y-%m-%d %H:%M:%S')
+    geojson_file = serializers.SerializerMethodField()
+
+    class Meta:
+        model = KmlFile
+        fields = '__all__'
+
+    def get_geojson_file(self, obj):
+        f = open(obj.geojson_file.path, 'rb')
+        geojson = File(f)
+        data = geojson.read()
+        f.close()
+        return data
+```
+
+
 ## Mardi 06.04.21
 
 ### Leaflet et geojson
@@ -63,7 +86,7 @@ Toutefois, c'est le même wizard lorsque je vais chercher le fichier avec http:/
 
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
-- [ ] Vérifier que le backend sert correctement le fichier geojson
+- [x] Vérifier que le backend sert correctement le fichier geojson
 - [ ] Afficher les markers du geojson
 
 ## Lundi 05.04.21
