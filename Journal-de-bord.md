@@ -22,6 +22,9 @@ class KmlFileSerializer(serializers.ModelSerializer):
         return data
 ```
 
+### Marker leaflet
+Le problème vient de l'icône qui est encodée `data:image/png;base64,iVBORw0K[...]RK5CYII=")marker-icon.png`. Il faut s'arrêter après le `=` et avant la `)` pour pouvoir afficher l'icône.
+
 
 ## Mardi 06.04.21
 
