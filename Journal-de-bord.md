@@ -30,8 +30,12 @@ Un commentaire de cette [issue leaflet](https://github.com/Leaflet/Leaflet/issue
 ### Navigation vers les pages de détails des frigos depuis la map
 Je peux comparer les données du geojson avec celles de l'API pour mettre des liens vers les pages de détails dans les popups de la map.
 
+### Vuetify
+Le bouton d'info est maintenant affiché par-dessus la map et la map est recouverte par l'overlay (quand il est actif). Je continuerai demain sur cette lancée en faisant en sorte que la map soit toujours "fullscreen moins header/footer/slider" et que ça soit proprement responsive.
+
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
+- [ ] Faire en sorte que le component de la map prennent l'entièreté de l'espace restant, ni plus ni moins
 
 
 ## Mardi 06.04.21
