@@ -22,8 +22,10 @@ class KmlFileSerializer(serializers.ModelSerializer):
         return data
 ```
 
-### Marker leaflet
+### Markers leaflet
 Le problème vient de l'icône qui est encodée `data:image/png;base64,iVBORw0K[...]RK5CYII=")marker-icon.png`. Il faut s'arrêter après le `=` et avant la `)` pour pouvoir afficher l'icône.
+
+Un commentaire de cette [issue leaflet](https://github.com/Leaflet/Leaflet/issues/4968#issuecomment-483044484) propose ça comme solution avec vue2-leaflet et ça marche.
 
 
 ## Mardi 06.04.21
@@ -90,7 +92,7 @@ Toutefois, c'est le même wizard lorsque je vais chercher le fichier avec http:/
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
 - [x] Vérifier que le backend sert correctement le fichier geojson
-- [ ] Afficher les markers du geojson
+- [x] Afficher les markers du geojson
 
 ## Lundi 05.04.21
 
