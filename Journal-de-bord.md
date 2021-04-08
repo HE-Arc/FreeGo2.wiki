@@ -4,6 +4,7 @@
 
 ### Frontend
 - [x] Page d'accueil responsive comme il faut
+- [x] Amélioration de l'affichage des sponsors sur desktop
 
 
 ## Mercredi 07.04.21
