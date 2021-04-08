@@ -4,8 +4,81 @@
 
 ### Frontend
 - [x] Page d'accueil responsive comme il faut
-- [x] Amélioration de l'affichage des sponsors sur desktop
+- [x] Amélioration de l'affichage des sponsors sur desktop (ajout de breakpoints)
+- [x] Fix le routing des liens entre la carte et les pages de détails de frigos (mais j'ai cassé les popups)
 
+Le fichier geojson est lu pour chaque marker (frigo) à l'intérieur, une requête est faite pour obtenir l'id du frigo et donc obtenir la route et faire le lien. Ça ne marchait pas à 100% avant parce que j'avais court-cicuité Vue.js en injectant du html directement dans les popups leaflet, et ça forçait un rechargement de la page comme ça ne passe pas par le router Vue.js qui s'occupe de la partie SPA.
+
+```javascript
+onEachFeatureFunction() {
+  return (feature, layer) => {
+    if (feature.geometry.type == "Point") {
+      getAPI.get('/fridge/', {
+        params: {
+          name: feature.properties.name
+        }
+      })
+      .then(response => {
+      // Yikes, html...
+        layer.bindPopup(
+          "<h3>" +
+          feature.properties.name +
+          "</h3><a href=\"http://localhost:8080/fridge/" +
+          response.data[0].id +
+          "\">Voir le Free Go</a>",
+          { permanent: false, sticky: true }
+        )
+      })
+      .catch(err => {
+        console.log(err)
+      })
+    }
+  }
+}
+```
+
+```javascript
+onEachFeatureFunction() {
+  return (feature, marker) => {
+    if (feature.geometry.type == "Point") {
+      marker.bindPopup(
+        () => this.$refs.popup.$el // Better, popup is a custom vueJS component that we feed with this.fridge
+      )
+      marker.on('click', () => {
+        this.showPopup = true
+        getAPI.get('/fridge/', {
+          params: {
+            name: feature.properties.name
+          }
+        })
+        .then(response => {
+          this.fridge.name = response.data[0].name
+          this.fridge.id = response.data[0].id
+        })
+        .catch(err => {
+          console.log(err)
+        })
+      })
+    }
+  }
+}
+```
+
+Maintenant c'est mieux.
+
+### Authentification JWT
+Je me suis repenché sur la question de JWT. Pour le moment je n'utilise que le champ `access` du token. Ce qui fait que l'utilisateur n'est plus authentifié après 5 min (`access` est valable pendant 5 minutes par défaut). Le deuxième champ que je n'utilise pas encore est `refresh`. Il est valable 24h et permet de refresh son `access`. Passé 24h, il faut à nouveau se login avec ses identifiants. [Source](https://simpleisbetterthancomplex.com/tutorial/2018/12/19/how-to-use-jwt-authentication-with-django-rest-framework.html)
+
+J'ai la route et la logique, me reste encore à décider quand et comment l'utiliser. Après quelques recherches je vois qu'axios à quelque chose qui s'appelle des interceptors, en survolant je comprend que l'idée est quand l'utilisateur reçoit une réponse 401 (parce que son `access` n'est plus valide) on envoit un `refresh` pour réobtenir son `access` avant de refaire la requête qui avait répondu 401. [Ça](https://stackoverflow.com/questions/53442693/where-should-i-store-jwt-token/53442835) et [ça](https://blog.bitsrc.io/setting-up-axios-interceptors-for-all-http-calls-in-an-application-71bc2c636e4e)
+
+Également, le token est actuellement enregistré sur le store Vuex, ce qui veut dire qu'un refresh de la page va supprimer le token et donc déconnecter l'utilisateur. Ce qui me parait le mieux serait d'enregistrer le token dans un cookie http only mais il faut encore que j'aille chercher plus d'infos là-dessus...
+
+
+**A faire:**
+- [ ] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
+- [ ] Déployer les derniers avancements sur le container
+- [ ] Store le JWT dans un cookie ?
+- [ ] Investiguer le problème CSRF pour le POST de photos
 
 ## Mercredi 07.04.21
 
