@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 08.04.21
+
+### Frontend
+- [x] Page d'accueil responsive comme il faut
+
+
 ## Mercredi 07.04.21
 
 ### Backend sert correctement le fichier geojson
@@ -35,7 +41,7 @@ Le bouton d'info est maintenant affiché par-dessus la map et la map est recouve
 
 **A faire:**
 - [ ] Investiguer le problème CSRF pour le POST de photos
-- [ ] Faire en sorte que le component de la map prennent l'entièreté de l'espace restant, ni plus ni moins
+- [x] Faire en sorte que le component de la map prennent l'entièreté de l'espace restant, ni plus ni moins
 
 
 ## Mardi 06.04.21
