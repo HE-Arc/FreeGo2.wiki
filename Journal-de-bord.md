@@ -21,8 +21,6 @@ Pour l'instant je garde l'option de stocker le token dans le store Vuex, l'incon
 Les derniers avancements sont tous déployés sur le [container](https://tb220.srvz-webapp.he-arc.ch) (username et password: test)
 
 **A faire:**
-- [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
-- [x] Déployer les derniers avancements sur le container
 - [ ] Investiguer le problème CSRF pour le POST de photos
 
 
@@ -102,7 +100,7 @@ J'ai la route et la logique, me reste encore à décider quand et comment l'util
 
 **A faire:**
 - [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
-- [ ] Déployer les derniers avancements sur le container
+- [x] Déployer les derniers avancements sur le container
 - [ ] Investiguer le problème CSRF pour le POST de photos
 
 ## Mercredi 07.04.21
