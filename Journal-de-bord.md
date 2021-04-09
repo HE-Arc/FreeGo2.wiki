@@ -10,6 +10,8 @@ L'idée que j'ai adopté est de générer le token access/refresh au moment de l
 
 Celà permet au client de ne pas se prendre une 401 au milieu de son utilisation du site (sauf s'il reste sur le site jusqu'à ce que son refresh perime -> 24h), sans devoir ré-entrer ses identifiants. Après 24h, il est obligatoire de se reconnecter avec ses identifiants.
 
+**L'autre idée est de faire une requête refresh avant chaque requête qui nécessite une authentification... c'est peut-être une meilleure idée mais pour le moment je part sur la première.**
+
 
 
 ## Jeudi 08.04.21
