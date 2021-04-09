@@ -5,6 +5,12 @@
 ### Frontend
 J'ai pu corriger la taille des popups mais maintenant le premier popup ouvert est décentré. Le suivants par contre sont corrects...
 
+### Authentification - JWT
+L'idée que j'ai adopté est de générer le token access/refresh au moment de la connexion du client. L'access est valable 5 min avant d'être invalidé par le backend, le refresh permet de regénérer un access et refresh est valide pour 24h (par défaut). Le frontend lance un setInterval au moment de la connexion (réussie -> réponse 200) pour lancer une requête refresh toutes les 5 minutes.
+
+Celà permet au client de ne pas se prendre une 401 au milieu de son utilisation du site (sauf s'il reste sur le site jusqu'à ce que son refresh perime -> 24h), sans devoir ré-entrer ses identifiants. Après 24h, il est obligatoire de se reconnecter avec ses identifiants.
+
+
 
 ## Jeudi 08.04.21
 
