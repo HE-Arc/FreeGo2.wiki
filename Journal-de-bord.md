@@ -1,5 +1,8 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+***
+
+
 ## Vendredi 09.04.21
 
 ### Frontend
@@ -8,10 +11,19 @@ J'ai pu corriger la taille des popups mais maintenant le premier popup ouvert es
 ### Authentification - JWT
 L'idée que j'ai adopté est de générer le token access/refresh au moment de la connexion du client. L'access est valable 5 min avant d'être invalidé par le backend, le refresh permet de regénérer un access et refresh est valide pour 24h (par défaut). Le frontend lance un setInterval au moment de la connexion (réussie -> réponse 200) pour lancer une requête refresh toutes les 5 minutes.
 
-Celà permet au client de ne pas se prendre une 401 au milieu de son utilisation du site (sauf s'il reste sur le site jusqu'à ce que son refresh perime -> 24h), sans devoir ré-entrer ses identifiants. Après 24h, il est obligatoire de se reconnecter avec ses identifiants.
+Cela permet au client de ne pas se prendre une 401 au milieu de son utilisation du site (sauf s'il reste sur le site jusqu'à ce que son refresh périme -> 24h), sans devoir ré-entrer ses identifiants. Après 24h, il est obligatoire de se reconnecter avec ses identifiants.
 
-**L'autre idée est de faire une requête refresh avant chaque requête qui nécessite une authentification... c'est peut-être une meilleure idée mais pour le moment je part sur la première.**
+**L'autre idée est de faire une requête refresh avant chaque requête qui nécessite une authentification... c'est peut-être une meilleure idée mais pour le moment je pars sur la première.**
 
+Pour l'instant je garde l'option de stocker le token dans le store Vuex, l'inconvénient est que F5 la page (ou fermer (kill) le navigateur sur smartphone) va clean le store Vuex et donc l'utilisateur doit se reconnecter. Le refresh est peut-être acceptable comme c'est une SPA ? Et peut-être que PWA peut maintenir le store Vuex correctement sur smartphone ? (j'ai pas encore touché au PWA pour le moment)
+
+### Déploiement
+Les derniers avancements sont tous déployés sur le [container](https://tb220.srvz-webapp.he-arc.ch) (username et password: test)
+
+**A faire:**
+- [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
+- [x] Déployer les derniers avancements sur le container
+- [ ] Investiguer le problème CSRF pour le POST de photos
 
 
 ## Jeudi 08.04.21
@@ -91,7 +103,6 @@ J'ai la route et la logique, me reste encore à décider quand et comment l'util
 **A faire:**
 - [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
 - [ ] Déployer les derniers avancements sur le container
-- [ ] Store le JWT dans un cookie ?
 - [ ] Investiguer le problème CSRF pour le POST de photos
 
 ## Mercredi 07.04.21
