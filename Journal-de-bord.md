@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Vendredi 09.04.21
+
+### Frontend
+J'ai pu corriger la taille des popups mais maintenant le premier popup ouvert est décentré. Le suivants par contre sont corrects...
+
+
 ## Jeudi 08.04.21
 
 ### Frontend
@@ -75,7 +81,7 @@ J'ai la route et la logique, me reste encore à décider quand et comment l'util
 
 
 **A faire:**
-- [ ] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
+- [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
 - [ ] Déployer les derniers avancements sur le container
 - [ ] Store le JWT dans un cookie ?
 - [ ] Investiguer le problème CSRF pour le POST de photos
