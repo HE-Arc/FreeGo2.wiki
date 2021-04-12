@@ -1,5 +1,22 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 12.04.21
+
+### Paiements TWINT
+Je me suis renseigné comment implémenter les [paiements TWINT sous forme de dons](https://www.twint.ch/fr/clients-prives/fonctions/don/) et testé comment ça marche sur les site de Caritas et de la REGA smartphone/desktop (point de vue UX). Certaines grandes oeuvres de bienfaisance se trouvent directement dans TWINT+ (dans l'application smartphone TWINT), peut-être ça pourait être une possibilité pour Free Go ? Par curiosité je suis allé voir comment le site de l'association faisait pour les dons (me souvenant que l'application faite par Gaël avait simplement un IBAN pour faire un virement "à la main") et je vois que le site de Free Go implémente déjà la [possibilité de faire un don](https://www.association-freego.ch/dons) avec [RaiseNow](https://support.raisenow.com/hc/en-us/articles/115005287689-How-to-use-the-Pay-API). 
+
+De ce que je comprend dans les grandes lignes, RaiseNow fournit une API à laquelle on envoit une requête POST depuis notre frontend avec notre clé d'API (fournie par RaiseNow, ou alors c'est notre clé de notre backend ? dans tous les cas c'est quelque chose qui identifie l'Association Free Go pour un paiement via RaiseNow). Ensuite l'API RaiseNow pratique la sorcellerie auprès du "payment provider" (la banque de Free Go, ou une couche d'abstraction de cette banque), dans notre cas l'application TWINT s'ouvre et invite l'utilisateur à confirmer le don. Ensuite l'application TWINT se ferme et on reçoit une réponse à notre POST avec le statut du paiement, qui nous permet de rediriger l'utilisateur sur une page de confirmation que son don à bien été reçu.
+
+En examinant leur offre, je vois que l'option "free" (5% de frais divers + 0.25CHF par transaction) est limitée à un seul formulaire. Je ne suis pas sûr de ce qu'ils entendent par formulaire... Peut-être que le formulaire qui envoit le POST sur l'API RaiseNow doit être un formulaire sous forme de widget fourni par RaiseNow ? Le même "formulaire" peut-il être utilisé depuis plusieurs site différents ?
+
+Egalement la doc parle à quelques endroit d'epik mais je trouve pas vraiment d'infos. Google me trouve le [package npm](https://www.npmjs.com/package/@raisenow/epik) mais y a pas de readme ou de doc... un peu ironique pour un E-Payment _Integration Kit_...
+
+Comme l'association semble déjà avoir fait les démarches pour l'implémentation des dons sur leur site, je demanderai à la mandante ce qu'ils ont du faire et faire le nécessaire pour transporter ça sur l'application.
+
+**A faire:**
+- [ ] Investiguer le problème CSRF pour le POST de photos
+
+
 ***
 
 
