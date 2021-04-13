@@ -1,5 +1,13 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 13.04.21
+
+### Création de compte
+J'ai ajouté une page de sign up pour faire de la création de compte basique. Il y a moyen de faire bien mieux, comme par exemple faire valider l'adresse email à l'utilisateur avant "d'activer" son  compte. Mais pour le moment ce sign up basique me convient.
+
+Avec django_rest_framework_simplejwt, on ne peut pas supprimer un utilisateur depuis le panneau admin si ce dernier a un outstanding token. Pour contourner ce problème, on peut les supprimer à la main comme c'est [suggéré ici](https://github.com/jazzband/django-rest-framework-simplejwt/issues/201#issuecomment-597061624).
+
+
 ## Lundi 12.04.21
 
 ### Paiements TWINT
