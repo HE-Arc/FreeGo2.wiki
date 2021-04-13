@@ -7,6 +7,8 @@ On a décidé qu'il faut mettre un ordre de priorité et en discuter avec la man
 
 J'ai ajouté et ordonné les tâches dans le [kanban du projet github](https://github.com/HE-Arc/FreeGo2/projects/1).
 
+Également, il est temps de commencer la rédaction du rapport pour que je puisse donner un premier jet aux superviseur/expert et avoir ainsi un retour avant la fin.
+
 ### Création de compte
 J'ai ajouté une page de sign up pour faire de la création de compte basique. Il y a moyen de faire bien mieux, comme par exemple faire valider l'adresse email à l'utilisateur avant "d'activer" son  compte. Mais pour le moment ce sign up basique me convient.
 
