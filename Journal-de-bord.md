@@ -17,6 +17,12 @@ Avec django_rest_framework_simplejwt, on ne peut pas supprimer un utilisateur de
 ### Treeview des allergènes
 Je me suis un peu perdu dans ce que je voulais faire (corriger le POST des images et ce problème de CSRF) et j'ai corrigé le parsing des allergènes pour les afficher correctement dans le treeview et sans casser le formulaire du gestionnaire du frigo.
 
+### POST des images
+Je me suis replongé dans le problème et j'essaie différentes approches (formData(), base64...). Je verrai pour régler ça demain.
+
+**A faire:**
+- [ ] POST de photos
+
 
 ## Lundi 12.04.21
 
