@@ -7,6 +7,9 @@ J'ai ajouté une page de sign up pour faire de la création de compte basique. I
 
 Avec django_rest_framework_simplejwt, on ne peut pas supprimer un utilisateur depuis le panneau admin si ce dernier a un outstanding token. Pour contourner ce problème, on peut les supprimer à la main comme c'est [suggéré ici](https://github.com/jazzband/django-rest-framework-simplejwt/issues/201#issuecomment-597061624).
 
+### Treeview des allergènes
+Je me suis un peu perdu dans ce que je voulais faire (corriger le POST des images et ce problème de CSRF) et j'ai corrigé le parsing des allergènes pour les afficher correctement dans le treeview et sans casser le formulaire du gestionnaire du frigo.
+
 
 ## Lundi 12.04.21
 
