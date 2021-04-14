@@ -1,5 +1,41 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 14.04.21
+
+### Séance avec la mandante
+J'ai présenté les derniers avancements. Nous avons discuté des dons via TWINT, elle va demander à RaiseNow si c'est possible d'utiliser leur formulaire (option "free") sur un deuxième site. Si oui, elle m'enverra le snippet de code pour ajouter ce formulaire. Si non, nous aviserons avec par exemple le plan de secours de faire un lien "dur" vers [https://www.association-freego.ch/dons](https://www.association-freego.ch/dons).
+
+La demande du logo de l'emplacement du frigo est comme je l'avais comprise: ajouter le logo de l'établissement qui hébèrge le frigo sur la page de détails et éventuellement sur les notifications pour que l'utilisateur ait une aide visuelle supplémentaire pour reconnaître les frigos.
+
+Elle me donnera les accès pour l'hébérgement chez Infomaniak une fois qu'elle les aura récupèrés. À savoir que Gaël m'a forward un mail concernant l'expiration du/des certificats SSL/TLS du domaine "application-freego.ch" (22 avril).
+
+Nous avons passé en revue les objectifs du cahier des charges ainsi que les autres points relevés hier avec le superviseur:
+
+1. POST des images
+2. Gestionnaires (doc, rôle...)
+3. Droits d'API (se servir du JWT pour protèger les endpoints)
+4. Envoi de mails avec le bouton "Nous contacter"
+5. Panneau des favoris
+6. 404 lors qu'on revient sur le site depuis un des sponsors
+7. Dons TWINT
+8. Overlay
+9. Rapport
+10. Export de la doc Swagger
+11. Affichage des notifications lorsque l'utilisateur est connecté
+12. Refresh du JWT avec les intercepteurs axios
+13. Sectorisation des frigos
+14. Popups décentrés
+15. Treeviews qui s'ouvrent tous quand on clique sur le premier
+16. Centrer la carte sur la position de l'utilisateur
+
+Avec le déploiement chez Infomaniak en suspens/parallèle.
+
+Cette liste est également ordrée sur le kanban du projet.
+
+
+La prochaine séance est agendée pour le mercredi 28 avril à 10h.
+
+
 ## Mardi 13.04.21
 
 ### Séance avec le superviseur
