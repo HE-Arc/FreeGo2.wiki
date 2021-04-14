@@ -47,6 +47,9 @@ Donc workaround: ne pas POST les vieilles images. Ne pas DELETE tout et seulemen
 
 Morale de l'histoire: **aller voir les issues de la bibliothèque utilisée dès que y a quelque chose qui n'est pas résolu en 15 min**
 
+**A faire:**
+- [ ] Faire du frontend pour que l'utilisateur comprenne comment les photos sont sauvegardées (ajout de photos grâce au bouton d'appareil photo => preview directement en dessous, clic sur les preview pour les griser/entourer de rouge => pour les DELETE ou ne pas les POST)
+
 
 ## Mardi 13.04.21
 
@@ -69,7 +72,7 @@ Je me suis un peu perdu dans ce que je voulais faire (corriger le POST des image
 Je me suis replongé dans le problème et j'essaie différentes approches (formData(), base64...). Je verrai pour régler ça demain.
 
 **A faire:**
-- [ ] POST de photos
+- [x] POST de photos
 
 
 ## Lundi 12.04.21
@@ -86,7 +89,7 @@ Egalement la doc parle à quelques endroit d'epik mais je trouve pas vraiment d'
 Comme l'association semble déjà avoir fait les démarches pour l'implémentation des dons sur leur site, je demanderai à la mandante ce qu'ils ont du faire et faire le nécessaire pour transporter ça sur l'application.
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 
 ***
@@ -110,7 +113,7 @@ Pour l'instant je garde l'option de stocker le token dans le store Vuex, l'incon
 Les derniers avancements sont tous déployés sur le [container](https://tb220.srvz-webapp.he-arc.ch) (username et password: test)
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 
 ## Jeudi 08.04.21
@@ -190,7 +193,7 @@ J'ai la route et la logique, me reste encore à décider quand et comment l'util
 **A faire:**
 - [x] Les popups des markers de la maps ont une taille foireuse avec le bouton qui dépasse
 - [x] Déployer les derniers avancements sur le container
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 ## Mercredi 07.04.21
 
@@ -226,7 +229,7 @@ Je peux comparer les données du geojson avec celles de l'API pour mettre des li
 Le bouton d'info est maintenant affiché par-dessus la map et la map est recouverte par l'overlay (quand il est actif). Je continuerai demain sur cette lancée en faisant en sorte que la map soit toujours "fullscreen moins header/footer/slider" et que ça soit proprement responsive.
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 - [x] Faire en sorte que le component de la map prennent l'entièreté de l'espace restant, ni plus ni moins
 
 
@@ -292,7 +295,7 @@ Une chose qui me fait penser que le backend ne fait pas le travail comme il faud
 Toutefois, c'est le même wizard lorsque je vais chercher le fichier avec http://127.0.0.1:8000/backend/media/kml/2021/04/06/myMaps.geojson...
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 - [x] Vérifier que le backend sert correctement le fichier geojson
 - [x] Afficher les markers du geojson
 
@@ -309,7 +312,7 @@ vue2-leaflet par contre n'aime pas le kml donc j'ai ajouté un fichier geojson g
 Ça ne marche pas encore, quand je get l'API pour avoir le fichier geojson, vue2-leaflet pense que je lui passe un string. Ça devrait pas prendre trop long à résoudre mais je regarderai ça demain.
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 - [x] Apprendre à vue2-leaflet qu'il faut ouvrir l'url du geojson pour avoir le geojson
 
 
@@ -322,7 +325,7 @@ vue2-leaflet par contre n'aime pas le kml donc j'ai ajouté un fichier geojson g
 J'ai envoyé un mail à la mandante pour agender la séance du 7 avril à 11h.
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 
 ## Jeudi 01.04.21
@@ -346,7 +349,7 @@ L'idée était de garantir au niveau de la DB (SQL) que chaque couple fridge/use
 Après quelques [recherches](https://stackoverflow.com/questions/20668291/foreign-keys-vs-secondary-keys/20669172), je me dis que c'est pas tout à fait ce à quoi je pensais et que je m'éparpille peut-être un peu...
 
 **A faire:**
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 
 ## Mercredi 31.03.21
@@ -365,7 +368,7 @@ Mais ça me parait pas mal pour un premier jet.
 
 **A faire:**
 - [x] Changer le skin du bouton des notifications lorsqu'on en a
-- [ ] Investiguer le problème CSRF pour le POST de photos
+- [x] Investiguer le problème CSRF pour le POST de photos
 
 
 ## Mardi 30.03.21
