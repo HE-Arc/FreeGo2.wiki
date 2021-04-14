@@ -32,8 +32,20 @@ Avec le déploiement chez Infomaniak en suspens/parallèle.
 
 Cette liste est également ordrée sur le kanban du projet.
 
-
 La prochaine séance est agendée pour le mercredi 28 avril à 10h.
+
+### POST des images
+Je n'ai plus le problème du CSRF token et je peux POST des images avec mon frontend.
+
+L'idée que j'avais de base était de delete toutes les photos du frigo et de les remplacer avec celle du formulaire. Comme le formulaire est rempli avec les anciennes données, ça me semblait être un plan pas trop mal.
+
+Toutefois j'ai remarqué que le GET des images pour remplir le frigo me donnait l'url de l'image et non l'image encodée en base64. J'ai fait pas mal de recherches pour essayer de faire que la réponse soit en base64 ou alors d'encoder l'image en base64 via l'url (côté frontend). Mais je n'y suis pas arrivé.
+
+Je suis ensuite tombé sur [cette issue](https://github.com/Hipo/drf-extra-fields/issues/22#issuecomment-253253086) qui dit que c'est quelque part voulu que le GET ne retourne pas quelque chose que l'ont peut POST derrière pour update et que c'est un "problème" connu et qu'ils sont prenneurs de PR.
+
+Donc workaround: ne pas POST les vieilles images. Ne pas DELETE tout et seulement les id qui ne seront plus dans la liste des vieilles images.
+
+Morale de l'histoire: **aller voir les issues de la bibliothèque utilisée dès que y a quelque chose qui n'est pas résolu en 15 min**
 
 
 ## Mardi 13.04.21
