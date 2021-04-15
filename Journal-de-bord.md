@@ -13,6 +13,11 @@ Si c'était à refaire, je tenterais avec des [dynamic props](https://jwkickligh
 ### Formulaire - menus et allergènes
 J'avais cassé quelque chose quand j'avais touché au formulaire la semaine passée. C'est réparé mais ça ressemble à un hotfix sale. Le two-way binding posait problème avec mes props. J'ai gardé l'ancienne solution, mais avec `.sync` ça serait certainement mieux et plus compréhensible...
 
+### JWT sessionStorage
+sessionStorage me parait un bon compromis, le token est accessible dans l'onglet de l'application jusqu'à ce qu'il soit fermé.
+
+J'ai fait en sorte de protèger les endpoints `/manager/` et `/favorite/`, il reste encore le `/notification/` où axios n'est pas d'accord pour une raison obscure de manger le token pour le mettre dans l'en-tête de la requête.
+
 
 ## Mercredi 14.04.21
 
