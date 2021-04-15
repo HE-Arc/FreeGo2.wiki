@@ -1,5 +1,16 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 15.04.21
+
+### Images du formulaire
+POST et DELETE marchent correctement.
+
+J'ai voulu faire une UI qui affiche toutes les images (celles déjà sur la DB + celles qui viennent d'être ajoutées par l'utilisateur) et l'utilisateur peut cliquer sur les images pour les griser. Seules les images non-grisées se retrouveront sur la DB une fois le formulaire envoyé, les autres seront supprimées ou simplement pas postées.
+
+Il a fallu donc un affichage réactif. Et j'ai opté pour quelque chose qui, à postériori, me parait casse-gueule: des arrays. Les arrays ne sont pas vraiment réactifs, si je change une valeur à l'intérieur par `array[1]=x`, Vue.JS ne met pas l'affichage à jour. Il faut à la place faire `Vue.set(array, 1, x)`. De plus mon component Vue pour ce formulaire est devenu un peu monstrueux.
+Si c'était à refaire, je tenterais avec des [dynamic props](https://jwkicklighter.com/posts/pass-props-to-dynamic-vue-components/). 
+
+
 ## Mercredi 14.04.21
 
 ### Séance avec la mandante
@@ -48,7 +59,7 @@ Donc workaround: ne pas POST les vieilles images. Ne pas DELETE tout et seulemen
 Morale de l'histoire: **aller voir les issues de la bibliothèque utilisée dès que y a quelque chose qui n'est pas résolu en 15 min**
 
 **A faire:**
-- [ ] Faire du frontend pour que l'utilisateur comprenne comment les photos sont sauvegardées (ajout de photos grâce au bouton d'appareil photo => preview directement en dessous, clic sur les preview pour les griser/entourer de rouge => pour les DELETE ou ne pas les POST)
+- [x] Faire du frontend pour que l'utilisateur comprenne comment les photos sont sauvegardées (ajout de photos grâce au bouton d'appareil photo => preview directement en dessous, clic sur les preview pour les griser/entourer de rouge => pour les DELETE ou ne pas les POST)
 
 
 ## Mardi 13.04.21
