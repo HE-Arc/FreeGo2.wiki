@@ -11,6 +11,9 @@ Tout bon pour l'accès aux endpoints avec l'authentification JWT
 ### Intercepteurs axios pour refresh le JWT
 J'ai remplacé la solution bricolage de faire une requête refresh toutes les 5 minutes par l'usage d'intercepteur axios. Maintenant quand le client reçoit une `401 (Unauthorized)`, un refresh est lancé puis la requête qui donnait le 401 aussi.
 
+### Permissions pour l'API
+Les endpoints utilisent désormais le token d'authentification pour vérifier que la requête est émise par un utilisateur ayant l'autorisation de faire l'action (POST, PATCH, DELETE)
+
 
 ## Jeudi 15.04.21
 
@@ -42,9 +45,9 @@ Elle me donnera les accès pour l'hébérgement chez Infomaniak une fois qu'elle
 
 Nous avons passé en revue les objectifs du cahier des charges ainsi que les autres points relevés hier avec le superviseur:
 
-1. POST des images
-2. Gestionnaires (doc, rôle...)
-3. Droits d'API (se servir du JWT pour protèger les endpoints)
+1. ~~POST des images~~
+2. ~~Gestionnaires (doc, rôle...)~~
+3. ~~Droits d'API (se servir du JWT pour protèger les endpoints)~~
 4. Envoi de mails avec le bouton "Nous contacter"
 5. Panneau des favoris
 6. 404 lors qu'on revient sur le site depuis un des sponsors
