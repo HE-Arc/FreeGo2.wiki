@@ -1,5 +1,17 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+***
+
+
+## Vendredi 16.04.21
+
+### Authentification JWT
+Tout bon pour l'accès aux endpoints avec l'authentification JWT
+
+### Intercepteurs axios pour refresh le JWT
+J'ai remplacé la solution bricolage de faire une requête refresh toutes les 5 minutes par l'usage d'intercepteur axios. Maintenant quand le client reçoit une `401 (Unauthorized)`, un refresh est lancé puis la requête qui donnait le 401 aussi.
+
+
 ## Jeudi 15.04.21
 
 ### Images du formulaire
