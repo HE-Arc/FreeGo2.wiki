@@ -12,7 +12,10 @@ Tout bon pour l'accès aux endpoints avec l'authentification JWT
 J'ai remplacé la solution bricolage de faire une requête refresh toutes les 5 minutes par l'usage d'intercepteur axios. Maintenant quand le client reçoit une `401 (Unauthorized)`, un refresh est lancé puis la requête qui donnait le 401 aussi.
 
 ### Permissions pour l'API
-Les endpoints utilisent désormais le token d'authentification pour vérifier que la requête est émise par un utilisateur ayant l'autorisation de faire l'action (POST, PATCH, DELETE)
+Les endpoints utilisent désormais le token d'authentification pour vérifier que la requête est émise par un utilisateur ayant l'autorisation de faire l'action (POST, PATCH, DELETE).
+
+### Déploiement sur le container
+Pour bien finir la semaine !
 
 
 ## Jeudi 15.04.21
