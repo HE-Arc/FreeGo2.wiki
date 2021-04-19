@@ -60,15 +60,15 @@ Nous avons passé en revue les objectifs du cahier des charges ainsi que les aut
 1. ~~POST des images~~
 2. ~~Gestionnaires (doc, rôle...)~~
 3. ~~Droits d'API (se servir du JWT pour protèger les endpoints)~~
-4. Envoi de mails avec le bouton "Nous contacter"
+4. ~~Envoi de mails avec le bouton "Nous contacter"~~
 5. Panneau des favoris
 6. 404 lors qu'on revient sur le site depuis un des sponsors
 7. Dons TWINT
-8. Overlay
+8. ~~Overlay~~
 9. Rapport
 10. Export de la doc Swagger
 11. Affichage des notifications lorsque l'utilisateur est connecté
-12. Refresh du JWT avec les intercepteurs axios
+12. ~~Refresh du JWT avec les intercepteurs axios~~
 13. Sectorisation des frigos
 14. Popups décentrés
 15. Treeviews qui s'ouvrent tous quand on clique sur le premier
