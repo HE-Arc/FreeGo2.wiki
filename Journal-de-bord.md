@@ -1,5 +1,14 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 19.04.21
+
+### Frontend
+J'ai utilisé `nextTick()` pour essayer d'améliorer l'affichage des pages. Lorsqu'une page est chargée, une requête est faite sur l'API mais la réponse (et donc changement du DOM virtuel) arrive en "retard" et met l'affichage à jour après coup. Ce qui n'est pas très agréable pour l'utilisateur. `nextTick()` corrige en partie le problème.
+
+### Envoi d'e-mails
+J'ai ouvert un compte gmail pour envoyer des mails avec l'application. Ça se passe depuis le formulaire de contact, l'utilisateur écrit son message, renseigne son mail s'il souhaite un jour peut-être reçevoir une réponse. J'ai retiré le mail de la création de compte d'un commun accord avec la mandante. Il est seulement utilisé pour contacter la personne ayant déjà pris contact et certains utilisateurs sont perturbés par le nombre de champs à remplir en créant un compte.
+
+
 ***
 
 
