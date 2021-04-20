@@ -1,5 +1,14 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 20.04.21
+
+### Séance avec le superviseur
+Il faut un peu accèlérer au niveau du rapport. Je vais essayer d'avoir au minimum la structure du rapport avec les grandes lignes d'ici la fin de la semaine pour avoir un premier retour.
+
+### Rapport
+J'ai commencé avec Overleaf [ici](https://www.overleaf.com/read/tyztsjgmnydj)
+
+
 ## Lundi 19.04.21
 
 ### Frontend
