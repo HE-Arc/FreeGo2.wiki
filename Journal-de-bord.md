@@ -61,7 +61,7 @@ Nous avons passé en revue les objectifs du cahier des charges ainsi que les aut
 2. ~~Gestionnaires (doc, rôle...)~~
 3. ~~Droits d'API (se servir du JWT pour protèger les endpoints)~~
 4. ~~Envoi de mails avec le bouton "Nous contacter"~~
-5. Panneau des favoris
+5. Panneau des notifications
 6. 404 lors qu'on revient sur le site depuis un des sponsors
 7. Dons TWINT
 8. ~~Overlay~~
