@@ -1,5 +1,26 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 21.04.21
+
+### Cronjob du container
+J'ai remarqué que mon script d'update de DB n'est pas appelé par cron sur le container.
+
+Je pense que le problème vient de settings.py
+```python
+CRONJOBS = [
+    ('0 0 * * *', 'freego.cron.updatedb')
+]
+```
+
+En faisant `python manage.py crontab show` j'ai  bien mon job "activé" `4352ef0f6fe98d93b9d2faed8b627705 -> ('*/1 * * * *', 'freego.cron.updatedb', '>> cronjobs.log')`
+
+Mais en tentant de run le cronjob avec `python manage.py crontab run 4352ef0f6fe98d93b9d2faed8b627705`, j'ai l'erreur `ModuleNotFoundError: No module named 'freego.cron'`
+
+J'ai essayé différentes noms de modules. Sachant que ma commande cutom `updatedb` se trouve à `/backend/management/command/updatedb.py` j'ai essayé `backend.management.command.updatedb`, glisser un `.cron` dedans. Aussi essayé `django.core.management.updatedb` et autres mais ça ne marche pas.
+
+Par contre lancer le script avec `python manage.py updatedb` fonctionne.
+
+
 ## Mardi 20.04.21
 
 ### Séance avec le superviseur
