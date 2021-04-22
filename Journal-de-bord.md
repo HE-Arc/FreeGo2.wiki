@@ -1,5 +1,16 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 22.04.21
+
+### Rapport
+J'ai fait la structure de base du [rapport](https://www.overleaf.com/read/tyztsjgmnydj).
+
+### TWINT et hébergement
+Comme je n'ai pas eu de nouvelles de la mandante, je l'ai relancée pour savoir si ça avance.
+
+**A faire:**
+- [ ] Créer des issues pour tous les petits bugs que j'ai pu trouver et que je ne corrigerai peut-être pas d'ici la fin du projet
+
 ## Mercredi 21.04.21
 
 ### Cronjob du container
