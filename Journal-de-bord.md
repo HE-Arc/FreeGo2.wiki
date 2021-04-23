@@ -1,9 +1,15 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+***
+
+
 ## Vendredi 23.04.21
 
 ### Panneau des notifications
-On aurait souhaité que les notifications soient un peu plus jolies (groupées en une seule carte par frigo, par exemple) mais je ne vois pas d'implémentation suffisemment rapide à mettre en place avec le temps qu'il reste pour les afficher plus joliement. Je crée donc une issue pour plus tard.
+On aurait souhaité que les notifications soient un peu plus jolies (groupées en une seule carte par frigo, par exemple) mais je ne vois pas d'implémentation suffisamment rapide à mettre en place avec le temps qu'il reste pour les afficher plus joliment. Je crée donc une issue pour plus tard.
+
+### Liste des bugs connus
+J'ai ajouté des issues pour tous les bugs que j'ai pu trouver dans le projet
 
 
 ## Jeudi 22.04.21
@@ -15,7 +21,7 @@ J'ai fait la structure de base du [rapport](https://www.overleaf.com/read/tyztsj
 Comme je n'ai pas eu de nouvelles de la mandante, je l'ai relancée pour savoir si ça avance.
 
 **A faire:**
-- [ ] Créer des issues pour tous les petits bugs que j'ai pu trouver et que je ne corrigerai peut-être pas d'ici la fin du projet
+- [x] Créer des issues pour tous les petits bugs que j'ai pu trouver et que je ne corrigerai peut-être pas d'ici la fin du projet
 
 ## Mercredi 21.04.21
 
