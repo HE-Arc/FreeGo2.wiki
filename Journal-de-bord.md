@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Vendredi 23.04.21
+
+### Panneau des notifications
+On aurait souhaité que les notifications soient un peu plus jolies (groupées en une seule carte par frigo, par exemple) mais je ne vois pas d'implémentation suffisemment rapide à mettre en place avec le temps qu'il reste pour les afficher plus joliement. Je crée donc une issue pour plus tard.
+
+
 ## Jeudi 22.04.21
 
 ### Rapport
