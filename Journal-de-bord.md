@@ -1,5 +1,11 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 26.04.21
+
+### Rapport
+Le gros de l'introduction et de l'analyse est écrit, la rédaction de la conception a été commencée.
+
+
 ***
 
 
