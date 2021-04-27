@@ -5,6 +5,15 @@
 ### Rapport
 Premières versions de l'introduction et de l'analyse terminées. 2 sections sur 3 de la conception sont écrites.
 
+### Séance avec le mentor et l'expert
+Les priorités pour la dernière semaine sont:
+1. Rapport
+2. ~~Dons~~
+3. Export de la doc
+4. Déploiement
+
+Je rappellerai encore une fois à la mandante que la fin du projet est le 7 mai et qu'il faut se dépècher pour avoir les credentials pour le déploiement lors de la séance de demain.
+
 ### Paiements TWINT
 La mandante a reçu la réponse de RaiseNow qu'on peut sans autre réutiliser le code pour faire des dons depuis deux sites différents. Elle m'a également fait suivre quelques liens qui lui ont été transmis ([Integrate the Widget into your Page ](https://support.raisenow.com/hc/en-us/articles/360001586658-Integrate-the-Widget-into-your-Page)).
 
