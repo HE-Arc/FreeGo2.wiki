@@ -1,5 +1,37 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mardi 27.04.21
+
+### Rapport
+
+### Paiements TWINT
+La mandante a reçu la réponse de RaiseNow qu'on peut sans autre réutiliser le code pour faire des dons depuis deux sites différents. Elle m'a également fait suivre quelques liens qui lui ont été transmis ([Integrate the Widget into your Page ](https://support.raisenow.com/hc/en-us/articles/360001586658-Integrate-the-Widget-into-your-Page)).
+
+En examinant le code source de [https://www.association-freego.ch/dons](https://www.association-freego.ch/dons), je n'ai rien trouvé concernant tamaro (le widget fournit par RaiseNow). En regardant la doc, j'ai pu intégrer le widget tamaro de test avec 
+
+```html
+<div class="rnw-widget-container"></div>
+<script src="https://tamaro.raisenow.com/rnw/latest/widget.js"></script> 
+<script>
+    window.rnw.tamaro.runWidget('.rnw-widget-container', {language: 'fr'})
+</script>
+```
+
+Je suis allé fouiller dans les requêtes faites à l'ouverture de la page de dons du site de Free Go pour voir s'il n'y a pas quelque chose qui se passe de ce côté là. J'ai trouvé un GET vers le host `tamaro.raisenow.com` avec un fichier `/assoc-8c1f/latest/widget.js`.
+
+J'ai donc essayé:
+
+```html
+<div class="rnw-widget-container"></div>
+<script src="https://tamaro.raisenow.com/assoc-8c1f/latest/widget.js"></script> 
+<script>
+    window.rnw.tamaro.runWidget('.rnw-widget-container', {language: 'fr'})
+</script>
+```
+
+Et ça m'affiche le bon formulaire, donc ça me parait bien
+
+
 ## Lundi 26.04.21
 
 ### Rapport
