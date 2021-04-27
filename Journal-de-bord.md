@@ -3,6 +3,7 @@
 ## Mardi 27.04.21
 
 ### Rapport
+Premières versions de l'introduction et de l'analyse terminées. 2 sections sur 3 de la conception sont écrites.
 
 ### Paiements TWINT
 La mandante a reçu la réponse de RaiseNow qu'on peut sans autre réutiliser le code pour faire des dons depuis deux sites différents. Elle m'a également fait suivre quelques liens qui lui ont été transmis ([Integrate the Widget into your Page ](https://support.raisenow.com/hc/en-us/articles/360001586658-Integrate-the-Widget-into-your-Page)).
