@@ -1,5 +1,12 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 28.04.21
+
+### Séance avec la mandante
+Elle m'envoit les credentials Infomaniak ce soir avec les disponibilités des co-présidentes pour la soutenance.
+
+Prochaine séance avec les co-présidentes mercredi 5 mai pour "clôturer" le projet. Faire en sorte d'avoir le guide utilisateur fini pour ce jour là.
+
 ## Mardi 27.04.21
 
 ### Rapport
