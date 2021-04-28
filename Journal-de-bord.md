@@ -7,6 +7,9 @@ Elle m'envoit les credentials Infomaniak ce soir avec les disponibilités des co
 
 Prochaine séance avec les co-présidentes mercredi 5 mai pour "clôturer" le projet. Faire en sorte d'avoir le guide utilisateur fini pour ce jour là.
 
+### Rapport
+Manque la dernière sous-section de la conception. Moitié du chapitre Problèmes rencontrés fait
+
 ## Mardi 27.04.21
 
 ### Rapport
