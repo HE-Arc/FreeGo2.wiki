@@ -1,5 +1,18 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 29.04.21
+
+### Rapport
+Fini le chapitre "Problèmes rencontrés"
+
+
+### Déploiement
+J'ai relancé les mandantes, elles ont pu ajouter mon compte Infomaniak au compte pour gérer le nom de domaine application-freego.ch. Je regarde comment si connecter mais j'ai rien trouvé pour SSH pour le moment (mis à part la possibilité d'ajouter une clé SSH mais c'est pas utilisé pour se connecter au serveur... c'est pour les paiements apparement). J'ai essayé aussi la console VNC intègrée mais il y a une maintenance chez infomaniak ce soir donc il faudra réessayer demain.
+
+En attendant j'en discute avec Jordy comme il connait.
+
+
+
 ## Mercredi 28.04.21
 
 ### Séance avec la mandante
