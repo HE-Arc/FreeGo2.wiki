@@ -18,4 +18,4 @@
 
 [Rapport](https://www.overleaf.com/read/tyztsjgmnydj)
 
-[Documentation de l'API](Documentation-de-l'API)
+[Documentation de l'API](Documentation-de-l'API) | [yaml](swagger.yaml)
