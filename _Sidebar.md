@@ -17,3 +17,5 @@
 [Planning](planning)
 
 [Rapport](https://www.overleaf.com/read/tyztsjgmnydj)
+
+[Documentation de l'API](apidoc)
