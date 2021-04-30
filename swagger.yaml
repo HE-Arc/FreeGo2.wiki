@@ -1,0 +1,811 @@
+swagger: '2.0'
+info:
+  title: Free Go API
+  description: API for Free Go's application
+  version: v1
+host: 'localhost:8000'
+schemes:
+  - http
+basePath: /backend
+consumes:
+  - application/json
+produces:
+  - application/json
+securityDefinitions:
+  Basic:
+    type: basic
+security:
+  - Basic: []
+paths:
+  /api-token-refresh/:
+    post:
+      operationId: api-token-refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/TokenRefresh'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/TokenRefresh'
+      tags:
+        - api-token-refresh
+    parameters: []
+  /api-token/:
+    post:
+      operationId: api-token_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/CustomTokenObtainPair'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/CustomTokenObtainPair'
+      tags:
+        - api-token
+    parameters: []
+  /favorite/:
+    get:
+      operationId: favorite_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Favorite'
+      tags:
+        - favorite
+    post:
+      operationId: favorite_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Favorite'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Favorite'
+      tags:
+        - favorite
+    parameters: []
+  '/favorite/{id}/':
+    get:
+      operationId: favorite_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Favorite'
+      tags:
+        - favorite
+    put:
+      operationId: favorite_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Favorite'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Favorite'
+      tags:
+        - favorite
+    patch:
+      operationId: favorite_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Favorite'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Favorite'
+      tags:
+        - favorite
+    delete:
+      operationId: favorite_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      tags:
+        - favorite
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this favorite.
+        required: true
+        type: integer
+  /fridge/:
+    get:
+      operationId: fridge_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Fridge'
+      tags:
+        - fridge
+    post:
+      operationId: fridge_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Fridge'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Fridge'
+      tags:
+        - fridge
+    parameters: []
+  '/fridge/{id}/':
+    get:
+      operationId: fridge_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Fridge'
+      tags:
+        - fridge
+    put:
+      operationId: fridge_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Fridge'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Fridge'
+      tags:
+        - fridge
+    patch:
+      operationId: fridge_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Fridge'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Fridge'
+      tags:
+        - fridge
+    delete:
+      operationId: fridge_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      tags:
+        - fridge
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this fridge.
+        required: true
+        type: integer
+  /kmlfile/:
+    get:
+      operationId: kmlfile_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/KmlFile'
+      consumes: []
+      tags:
+        - kmlfile
+    post:
+      operationId: kmlfile_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/KmlFile'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/KmlFile'
+      consumes: []
+      tags:
+        - kmlfile
+    parameters: []
+  '/kmlfile/{id}/':
+    get:
+      operationId: kmlfile_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/KmlFile'
+      consumes: []
+      tags:
+        - kmlfile
+    put:
+      operationId: kmlfile_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/KmlFile'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/KmlFile'
+      consumes: []
+      tags:
+        - kmlfile
+    patch:
+      operationId: kmlfile_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/KmlFile'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/KmlFile'
+      consumes: []
+      tags:
+        - kmlfile
+    delete:
+      operationId: kmlfile_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      consumes: []
+      tags:
+        - kmlfile
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this kml file.
+        required: true
+        type: integer
+  /manager/:
+    get:
+      operationId: manager_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Manager'
+      tags:
+        - manager
+    post:
+      operationId: manager_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Manager'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Manager'
+      tags:
+        - manager
+    parameters: []
+  '/manager/{id}/':
+    get:
+      operationId: manager_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Manager'
+      tags:
+        - manager
+    put:
+      operationId: manager_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Manager'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Manager'
+      tags:
+        - manager
+    patch:
+      operationId: manager_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Manager'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Manager'
+      tags:
+        - manager
+    delete:
+      operationId: manager_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      tags:
+        - manager
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this manager.
+        required: true
+        type: integer
+  /notification/:
+    get:
+      operationId: notification_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Notification'
+      tags:
+        - notification
+    post:
+      operationId: notification_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Notification'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Notification'
+      tags:
+        - notification
+    parameters: []
+  '/notification/{id}/':
+    get:
+      operationId: notification_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Notification'
+      tags:
+        - notification
+    put:
+      operationId: notification_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Notification'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Notification'
+      tags:
+        - notification
+    patch:
+      operationId: notification_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Notification'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Notification'
+      tags:
+        - notification
+    delete:
+      operationId: notification_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      tags:
+        - notification
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this notification.
+        required: true
+        type: integer
+  /picture/:
+    get:
+      operationId: picture_list
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Picture'
+      tags:
+        - picture
+    post:
+      operationId: picture_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Picture'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Picture'
+      tags:
+        - picture
+    parameters: []
+  '/picture/{id}/':
+    get:
+      operationId: picture_read
+      description: ''
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Picture'
+      tags:
+        - picture
+    put:
+      operationId: picture_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Picture'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Picture'
+      tags:
+        - picture
+    patch:
+      operationId: picture_partial_update
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Picture'
+      responses:
+        '200':
+          description: ''
+          schema:
+            $ref: '#/definitions/Picture'
+      tags:
+        - picture
+    delete:
+      operationId: picture_delete
+      description: ''
+      parameters: []
+      responses:
+        '204':
+          description: ''
+      tags:
+        - picture
+    parameters:
+      - name: id
+        in: path
+        description: A unique integer value identifying this picture.
+        required: true
+        type: integer
+  /register/:
+    post:
+      operationId: register_create
+      description: ''
+      parameters:
+        - name: data
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Register'
+      responses:
+        '201':
+          description: ''
+          schema:
+            $ref: '#/definitions/Register'
+      tags:
+        - register
+    parameters: []
+definitions:
+  TokenRefresh:
+    required:
+      - refresh
+    type: object
+    properties:
+      refresh:
+        title: Refresh
+        type: string
+        minLength: 1
+  CustomTokenObtainPair:
+    required:
+      - username
+      - password
+    type: object
+    properties:
+      username:
+        title: Username
+        type: string
+        minLength: 1
+      password:
+        title: Password
+        type: string
+        minLength: 1
+  Favorite:
+    required:
+      - user
+      - fridge
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      user:
+        title: User
+        type: integer
+      fridge:
+        title: Fridge
+        type: integer
+  Picture:
+    required:
+      - fridge
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      fridge:
+        title: Fridge
+        type: integer
+      image:
+        title: Image
+        type: string
+        readOnly: true
+        format: uri
+      created:
+        title: Created
+        type: string
+        format: date-time
+      slug:
+        title: Slug
+        type: string
+        format: slug
+        pattern: '^[-a-zA-Z0-9_]+$'
+        readOnly: true
+        minLength: 1
+  Fridge:
+    required:
+      - pictures
+      - menu_list
+      - name
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      pictures:
+        type: array
+        items:
+          $ref: '#/definitions/Picture'
+      menu_list:
+        title: Menu list
+        type: object
+      name:
+        title: Name
+        type: string
+        maxLength: 250
+        minLength: 1
+      my_maps_description:
+        title: My maps description
+        type: string
+        minLength: 1
+      manager_description:
+        title: Manager description
+        type: string
+        minLength: 1
+      coordinates:
+        title: Coordinates
+        type: string
+      last_modified:
+        title: Last modified
+        type: string
+        format: date-time
+        readOnly: true
+  KmlFile:
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      create_time:
+        title: Create time
+        type: string
+        format: date-time
+        readOnly: true
+      geojson_file:
+        title: Geojson file
+        type: string
+        readOnly: true
+      kml_file:
+        title: Kml file
+        type: string
+        readOnly: true
+        format: uri
+  Manager:
+    required:
+      - user
+      - fridge
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      user:
+        title: User
+        type: integer
+      fridge:
+        title: Fridge
+        type: integer
+      fridge_name:
+        title: Fridge name
+        type: string
+        readOnly: true
+  Notification:
+    required:
+      - user
+      - fridge
+    type: object
+    properties:
+      id:
+        title: ID
+        type: integer
+        readOnly: true
+      user:
+        title: User
+        type: integer
+      fridge:
+        title: Fridge
+        type: integer
+      fridge_name:
+        title: Fridge name
+        type: string
+        readOnly: true
+  Register:
+    required:
+      - username
+      - password1
+      - password2
+    type: object
+    properties:
+      username:
+        title: Username
+        description: 'Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.'
+        type: string
+        pattern: '^[\w.@+-]+$'
+        maxLength: 150
+        minLength: 1
+      password1:
+        title: Password1
+        type: string
+        minLength: 1
+      password2:
+        title: Password2
+        type: string
+        minLength: 1
