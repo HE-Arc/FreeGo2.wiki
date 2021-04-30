@@ -10,6 +10,11 @@
 ### Export de la doc Swagger
 C'est [ici](https://github.com/HE-Arc/FreeGo2/wiki/Documentation-de-l'API).
 
+### Droits d'API
+Je me suis rendu compte que certes, l'update de frigo (méthodes POST, etc) était autorisé uniquement pour les gestionnaires, mais un type authentifié pouvait écrire dans la table des managers et donc s'ajouter les droits...
+
+Donc j'ai ajouté une règle en plus sur la table des managers pour qu'elle soit read-only, sauf pour les administrateurs.
+
 ### Déploiement
 J'ai également envoyé un mail à Gaël pour lui demander comment il avait fait avec l'hébérgement Infomaniak. C'est un serveur non managé et je n'ai pas encore trouvé comment me connecter en SSH dessus, mais j'ai [cette piste](https://www.infomaniak.com/fr/support/faq/1973/serveur-cloud-non-manage-linux-premiere-connexion-en-ssh) à creuser.
 
