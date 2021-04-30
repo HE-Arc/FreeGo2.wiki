@@ -6,6 +6,9 @@
 ## Vendredi 30.04.21
 
 ### Rapport
+Il reste encore les deux derniers chapitres (améliorations et conclusion), le reste est fait.
+
+J'essaierai de finir ça ce weekend.
 
 ### Export de la doc Swagger
 C'est [ici](https://github.com/HE-Arc/FreeGo2/wiki/Documentation-de-l'API).
