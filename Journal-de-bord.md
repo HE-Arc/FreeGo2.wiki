@@ -1,11 +1,18 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Lundi 03.05.21
+
+### Rapport
+J'ai eu les premières remarques de l'expert qui m'ont permis de corriger quelques éléments du rapport (niveau de langue, position de l'abstract après la page de titre, utilisation d'antidote, etc.)
+
+
+
 ***
 
 
-## Dimanche 2.05.21
+## Dimanche 02.05.21
 
-## Rapport
+### Rapport
 Fini la rédaction. Il reste à relire, paufiner, faire relire et corriger selons les remarques du mentor et de l'expert.
 
 
