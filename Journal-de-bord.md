@@ -5,6 +5,10 @@
 ### Rapport
 J'ai eu les premières remarques de l'expert qui m'ont permis de corriger quelques éléments du rapport (niveau de langue, position de l'abstract après la page de titre, utilisation d'antidote, etc.)
 
+**A faire:**
+- [ ] Guide utilisateur
+- [ ] Déploiement Infomaniak
+
 
 
 ***
