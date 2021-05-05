@@ -1,14 +1,31 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Mercredi 05.05.21
+
+### Rapport
+Fin du rapport
+
+### Correction de quelques petites choses sur l'application
+- Line break de la description My Maps
+- Redirect après avoir submit le formulaire de gestion de frigo
+
+### Séance avec la mandante
+On a fait une revue de l'application et présenté comment ajouter un gestionnaire de frigo depuis le page admin (info-bulle / guide utilisateur et bouton de mise-à-jour intégrés dans la page admin). Également,ça leur convient que le déploiement chez Infomaniak se fasse après le vendredi 7 mai.
+
+
+## Mardi 04.05.21
+
+### Rapport
+Prise en compte des remarques du mentor.
+
+### Séance avec le mentor et l'expert
+La soutenance sera le mercredi 26 mai de 9h à 11h par Teams.
+
+
 ## Lundi 03.05.21
 
 ### Rapport
 J'ai eu les premières remarques de l'expert qui m'ont permis de corriger quelques éléments du rapport (niveau de langue, position de l'abstract après la page de titre, utilisation d'antidote, etc.)
-
-**A faire:**
-- [ ] Guide utilisateur
-- [ ] Déploiement Infomaniak
-
 
 
 ***
