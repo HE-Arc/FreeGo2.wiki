@@ -1,5 +1,12 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Jeudi 06.05.21
+
+### Site admin custom
+J'ai ajouté un lien vers une view Dajngo sur la page d'accueil de l'admin. Cette view lance simplement le script d'update de la base de données.
+
+Pour connaître les noms des blocks à override dans les templates de l'admin, on peut aller regarder les fichiers [du repo Github de Django](https://github.com/django/django/tree/main/django/contrib/admin/templates/admin).
+
 ## Mercredi 05.05.21
 
 ### Rapport
