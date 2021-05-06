@@ -8,7 +8,7 @@ J'ai ajouté un lien vers une view Dajngo sur la page d'accueil de l'admin. Cett
 Pour connaître les noms des blocks à override dans les templates de l'admin, on peut aller regarder les fichiers [du repo Github de Django](https://github.com/django/django/tree/main/django/contrib/admin/templates/admin).
 
 J'ai également ajouté des informations pour guider l'administrateur sur comment forcer l'update de la DB et ajouter/supprimer des gestionnaires
-
+[[/images/adminpage.png|alt=Page admin]]
 
 ## Mercredi 05.05.21
 
