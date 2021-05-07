@@ -1,4 +1,4 @@
-[Journal de bord](journal-de-bord)
+[Journal de bord](journal-de-bord) | [pdf](pdf/journalDeBord.pdf)
 
 [Cahier des charges](cahier-des-charges) | [pdf](pdf/cahierDesCharges.pdf)
 
@@ -16,6 +16,6 @@
 
 [Planning](planning)
 
-[Rapport](https://www.overleaf.com/read/tyztsjgmnydj)
+[Rapport](https://www.overleaf.com/read/tyztsjgmnydj) | [pdf](pdf/rapport.pdf)
 
 [Documentation de l'API](Documentation-de-l'API) | [yaml](swagger.yaml)
