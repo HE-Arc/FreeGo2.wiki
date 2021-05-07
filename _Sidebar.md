@@ -1,6 +1,6 @@
 [Journal de bord](journal-de-bord) | [pdf](pdf/journalDeBord.pdf)
 
-[Cahier des charges](cahier-des-charges) | [pdf](pdf/cahierDesCharges.pdf)
+[Cahier des charges](cahier-des-charges) | [pdf](pdf/cahierDesChargesFreeGo.pdf)
 
 [Procès-verbal 24 février 2021](PV-24.02.21) | [pdf](pdf/pv240221.pdf)
 
