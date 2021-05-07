@@ -1,5 +1,13 @@
 # Journal de bord - FreeGo WebApp (n° 220) - Kevin Laipe
 
+## Vendredi 07.05.21
+
+### Rapport
+Relecture finale et dernières corrections.
+
+### Rendu
+Dépôt des fichiers sur le disque de l'école et envoi de mail de confirmation aux mentor et à l'expert
+
 ## Jeudi 06.05.21
 
 ### Site admin custom
