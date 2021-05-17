@@ -1,3 +1,5 @@
+## Déploiement sur le container de l'école
+
 Ça serait bien d'en faire un script mais je tâtonne trop pour le moment pour faire quelque chose qui tient la route.
 
 ```bash
@@ -139,3 +141,12 @@ COMMAND="/var/www/app/venv/bin/uwsgi --ini $UWSGI_INI"
 
 exec chpst -u $RUNIT_USER -e $ENV_FILE $COMMAND
 ```
+
+## Déploiement chez Infomaniak
+### Connexion SSH
+1) Créez un compte chez [Infomaniak](https://www.infomaniak.com) si vous n'en avez pas déjà un
+2) Demandez aux mandantes d'ajouter votre compte utilisateur au compte client Free Go (ou seulement au domaine application-freego.ch si vous préférez vous épargner de double check que vous ne modifiez pas association-freego.ch)
+3) Allez dans le manager sur le serveur cloud et cliquez sur "Gérer les clé publiques" pour ajouter votre clé SSH publique
+4) Dans le manager sur le serveur cloud, cliquez sur "Réinitialiser le serveur" et choisissez de le réinitialiser avec votre clé publique ajoutée au point 3. Il y a certainement un moyen d'ajouter la clé SSH publique sans réinitialiser le serveur mais je ne l'ai pas trouvé. Simplement l'ajouter au trousseau et redémarrer le serveur n'est pas suffisant
+[[images/infomaniak.PNG|Manager du serveur cloud]]
+5) Connectez vous en SSH avec les infos sur le manager. Pour plus d'informations: https://www.infomaniak.com/fr/support/faq/1973/serveur-cloud-non-manage-linux-premiere-connexion-en-ssh
