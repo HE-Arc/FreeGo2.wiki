@@ -150,3 +150,103 @@ exec chpst -u $RUNIT_USER -e $ENV_FILE $COMMAND
 4) Dans le manager sur le serveur cloud, cliquez sur "Réinitialiser le serveur" et choisissez de le réinitialiser avec votre clé publique ajoutée au point 3. Il y a certainement un moyen d'ajouter la clé SSH publique sans réinitialiser le serveur mais je ne l'ai pas trouvé. Simplement l'ajouter au trousseau et redémarrer le serveur n'est pas suffisant
 [[images/infomaniak.PNG|Manager du serveur cloud]]
 5) Connectez vous en SSH avec les infos sur le manager. Pour plus d'informations: https://www.infomaniak.com/fr/support/faq/1973/serveur-cloud-non-manage-linux-premiere-connexion-en-ssh
+
+### Installation git
+```bash
+sudo apt-get install git-all
+git clone https://github.com/HE-Arc/FreeGo2.git
+mv FreeGo2 freego
+```
+
+### Installation python 3.9.2 et environnement virtuel pipenv
+```bash
+sudo wget https://www.python.org/ftp/python/3.9.2/Python-3.9.2.tgz
+sudo tar -xf Python-3.9.2.tgz
+sudo rm -rd Python-3.9.2.tgz
+cd Python-3.9.2
+sudo ./configure --enable-optimizations
+make -j 2
+sudo make altinstall
+python3 --version
+sudo apt-get install python3-pip
+sudo pip3 install pipenv
+cd ~/freego/
+pipenv shell
+```
+
+### Installation de Django
+```bash
+python3 -m pip install Django
+```
+
+### Installation des dépendances
+Retirer GDAL dans le Pipfile.lock (c'est un fichier local pour l'installation de GDAL sur ma machine Windows)
+```bash
+pipenv install --python 3.9.2
+
+# Si psycopg2 rate, essayez:
+sudo apt-get install libpq-dev python-dev
+sudo pip install psycopg2
+
+sudo apt-get install gdal-bin libgdal-dev postgresql postgresql-client postgresql-contrib
+
+apt-get install -y npm
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.35.1/install.sh | bash
+
+# Relancer le terminal
+
+sudo npm install -g @vue/cli
+sudo npm update -g @vue/cli
+npm install 
+npm run build
+
+wget https://pbs.twimg.com/profile_images/1223014569968357376/4XrG_EGN.jpg # logo de l'association
+mv 4XrG_EGN.jpg ~/freego/frontend/vueapp/public/img/logo-free-go.jpg
+
+wget https://download.osgeo.org/geos/geos-3.9.1.tar.bz2
+tar xjf geos-3.9.1.tar.bz2
+sudo rm -rd geos-3.9.1.tar.bz2
+cd geos-3.9.1
+sudo ./configure
+sudo make -j 2
+sudo make install
+
+sudo apt-get install proj-bin
+sudo apt-get install gdal-bin
+sudo apt-get install postgresql-postgis
+```
+
+### Setup de la base de données
+```bash
+sudo -i -u postgres # Switch pour le user postgres
+createuser postgis
+createdb database -O postgis
+psql -d database
+
+# Dans la db, ajouter l'extension postgis:
+CREATE EXTENSION postgis;
+SELECT PostGIS_version();
+#             postgis_version
+# ---------------------------------------
+#  2.5 USE_GEOS=1 USE_PROJ=1 USE_STATS=1
+# (1 row)
+\q
+exit # pour retourner dans notre environement virtuel avec l'utilisateur debian
+```
+
+### On voit le bout du tunnel
+```bash
+pip3 install uwsgi
+sudo service apache2 stop # Sinon l'installation de nginx ne passe pas car le port 80 est déjà pris. Sinon vous pouvez aussi déployer avec apache si vous préférez
+sudo apt-get install nginx
+sudo aptitude install runit-systemd
+# Ajouter les fichiers de config pour uwsgi et nginx, ainsi que le runit pour utiliser sv avec uwsgi (pareil que sur le container)
+```
+
+Ajoutez un fichier /etc/runit/runsvdir/default/nginx/run:
+```bash
+#!/bin/sh
+set -xe
+
+exec /usr/sbin/nginx
+```
