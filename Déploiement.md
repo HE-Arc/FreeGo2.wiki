@@ -250,3 +250,8 @@ set -xe
 
 exec /usr/sbin/nginx
 ```
+
+```bash
+# Maintenant on peut utiliser sv sur nginx et uwsgi
+sudo sv status uwsgi nginx
+```
