@@ -142,6 +142,8 @@ COMMAND="/var/www/app/venv/bin/uwsgi --ini $UWSGI_INI"
 exec chpst -u $RUNIT_USER -e $ENV_FILE $COMMAND
 ```
 
+Ne pas oublier de le rendre executable `sudo chmod 755 run`
+
 ## Déploiement chez Infomaniak
 ### Connexion SSH
 1) Créez un compte chez [Infomaniak](https://www.infomaniak.com) si vous n'en avez pas déjà un
@@ -253,5 +255,5 @@ exec /usr/sbin/nginx
 
 ```bash
 # Maintenant on peut utiliser sv sur nginx et uwsgi
-sudo sv status uwsgi nginx
+sudo sv start uwsgi nginx
 ```
