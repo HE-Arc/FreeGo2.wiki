@@ -63,10 +63,6 @@ server {
         alias /var/www/app/freego/frontend/vueapp/dist/;
     }
 
-    location /backend/static/ {
-        alias /var/www/app/freego/backend/static/;
-    }
-
     location /backend/media/fridges/ {
         alias /var/www/app/public/media/fridges/;
     }
@@ -85,7 +81,11 @@ server {
     #}
 
     location /backend/ {
-    #    rewrite ^/backend(/.*)$ $1 break;
+        try_files $uri @wsgi;
+    }
+
+    # Access admin page
+    location /admin/ {
         try_files $uri @wsgi;
     }
 
